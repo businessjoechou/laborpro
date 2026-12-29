@@ -11,8 +11,8 @@
 <meta property="og:url" content="https://labor.choulegal.com/severance.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="資遣費計算機｜LaborPro">
-<meta name="twitter:description" content="依勞基法§17（舊制）與勞工退休金條例§12（新制）精準計算資遣費與預告薪資，含年資試算、新舊制對照。免費使用，立即試算。">
-<meta name="description" content="依勞基法§17（舊制）與勞工退休金條例§12（新制）精準計算資遣費與預告薪資，含年資試算、新舊制對照。免費使用，立即試算。">
+<meta name="twitter:description" content="依勞基法§17（舊制）與勞工退休金條例§12（新制）試算資遣費與預告期間工資，並提示年資及平均工資資料邊界。">
+<meta name="description" content="依勞基法§17（舊制）與勞工退休金條例§12（新制）試算資遣費與預告期間工資，並提示年資及平均工資資料邊界。">
 <link rel="canonical" href="https://labor.choulegal.com/severance.html">
 <meta property="og:title" content="資遣費計算機｜LaborPro">
 <meta property="og:description" content="依台灣勞基法§17、勞退條例§12計算資遣費，支援新制、舊制及兩制並計，自動計算預告薪資，免費使用。">
@@ -142,8 +142,8 @@
       "平均工資（最後 6 個月）計算"
     ],
     "provider": {
-      "@type": "Organization",
-      "name": "周全法律科技 ChouLegal",
+      "@type": "NGO",
+      "name": "台灣數位法治與AI教育推廣協會專案團隊（籌備中）",
       "url": "https://choulegal.com"
     }
   },
@@ -173,7 +173,7 @@
 
 <header>
   <a href="index.html" style="text-decoration:none;color:inherit">
-    <div class="parent-brand"><img class="cl-icon" src="choulegal-icon.svg" alt="周全法律科技">周全 <span>ChouLegal</span></div>
+    <div class="parent-brand"><img class="cl-icon" src="choulegal-icon.svg" alt="台灣數位法治與AI教育推廣協會專案團隊（籌備中）">周全 <span>台灣數位法治與AI教育推廣協會專案團隊（籌備中）</span></div>
     <div class="logo">Labor<span>Pro</span></div>
   </a>
   <div style="display:flex;align-items:center;gap:8px">
@@ -199,7 +199,7 @@
       <div class="wizard-section-title">適用制度</div>
 
       <div class="field-group">
-        <label>適用退休制度</label>
+        <label for="regime">適用退休制度</label>
         <div class="select-wrap">
           <select id="regime" onchange="onRegimeChange()">
             <option value="new">新制（勞退條例§12）</option>
@@ -208,7 +208,7 @@
           </select>
         </div>
         <div class="extra-field" id="switchDateGroup">
-          <label>新制起算日</label>
+          <label for="switchDate">新制起算日</label>
           <input type="date" id="switchDate" value="2005-07-01">
           <p style="font-size:11px;color:var(--muted);margin-top:6px;">通常為2005年7月1日（勞退新制施行日）</p>
         </div>
@@ -233,12 +233,12 @@
       <div class="wizard-section-title">薪資資料</div>
 
       <div class="field-group">
-        <label>平均薪資（月薪）<span class="hint" style="font-weight:400;color:var(--muted);font-size:12px;margin-left:6px;">離職前6個月平均</span></label>
+        <label for="avgWage">平均薪資（月薪）<span class="hint" style="font-weight:400;color:var(--muted);font-size:12px;margin-left:6px;">離職前6個月平均</span></label>
         <input type="number" id="avgWage" placeholder="50000" min="0" inputmode="numeric">
       </div>
 
       <div class="field-group">
-        <label>雇主是否已給付預告薪資？</label>
+        <label for="noticePaid">雇主是否已給付預告薪資？</label>
         <div class="select-wrap">
           <select id="noticePaid">
             <option value="否">否（尚未給付）</option>
@@ -252,7 +252,7 @@
     <div class="wizard">
       <div class="wizard-section-title">§20 事業改組／轉讓情境（選填）</div>
       <div class="field-group">
-        <label>本案是否屬事業單位改組或轉讓？</label>
+        <label for="reorgCase">本案是否屬事業單位改組或轉讓？</label>
         <div class="select-wrap">
           <select id="reorgCase" onchange="onReorgChange()">
             <option value="no">否，一般資遣案件</option>
@@ -300,7 +300,7 @@
 
     <!-- 資遣費主結果 -->
     <div class="result-hero" id="r_severanceHero">
-      <div class="result-hero-label">您可請求金額</div>
+      <div class="result-hero-label">依輸入資料試算的資遣費</div>
       <div class="result-hero-amount" id="r_severanceAmount">—</div>
       <div class="result-hero-sub" id="r_severanceSub">—</div>
     </div>
@@ -355,7 +355,7 @@
     <!-- 總請求金額 -->
     <div class="total-claim-box" id="r_totalClaimBox">
       <div class="total-claim-label">
-        合計可請求金額
+        輸入項目合計試算
         <small id="r_totalClaimNote">含資遣費</small>
       </div>
       <div class="total-claim-amount" id="r_totalClaim">—</div>
@@ -382,7 +382,7 @@
       · <strong>勞基法§17</strong>：舊制資遣費，每滿 1 年給付 1 個月平均工資<br>
       · <strong>勞退條例§12</strong>：新制資遣費，每滿 1 年給付 0.5 個月平均工資，最高 6 個月；未滿 1 年依比例計算<br>
       · <strong>勞基法§20</strong>：事業單位改組或轉讓時，新舊雇主「商定留用」之勞工，其年資由新雇主繼續承認（免發資遣費）；「未留用」者由舊雇主依§16 預告、§17 發給資遣費<br>
-      · <strong>勞基法施行細則§8</strong>：資遣費應於終止勞動契約後 <strong>30 日內</strong>給付；逾期依§78 處 30~150 萬元罰鍰<br>
+      · <strong>勞基法§17</strong>：本條資遣費應於終止勞動契約後 <strong>30 日內</strong>發給；違反者依§78所定範圍處罰<br>
       · <strong>勞基法§16</strong>：預告期間；3個月以上未滿1年者10日，1年以上未滿3年者20日，3年以上者30日<br>
       · <strong>勞基法§78</strong>：違反§17資遣費規定，處30萬至150萬元罰鍰<br>
       · <strong>就服法§33</strong>：資遣10日前通報義務
@@ -393,6 +393,10 @@
          data-formula-ids="core-labor.severance.calcOldSystem,core-labor.severance.calcNewSystem,core-labor.severance.advanceNoticeDays"></div>
   </div>
 
+
+  <nav class="complete-catalog-nav" aria-label="更多法律工具">
+    <a href="https://people.choulegal.com/tools.html">瀏覽六大平台完整工具目錄 <span aria-hidden="true">→</span></a>
+  </nav>
 </main>
 
 <!-- Nav bar -->
@@ -581,7 +585,8 @@
         '勞退條例§12 新制｜' + fmtTenure(totalInfo.years, totalInfo.months, totalInfo.days);
 
     } else if (regime === 'old') {
-      severancePay = calcSeveranceOld(totalInfo.totalMonths, avgWage);
+      const oldChargeableMonths = totalInfo.years * 12 + totalInfo.months + (totalInfo.days > 0 ? 1 : 0);
+      severancePay = calcSeveranceOld(oldChargeableMonths, avgWage);
       document.getElementById('r_bothCard').style.display = 'none';
       document.getElementById('r_severanceSub').textContent =
         '勞基法§17 舊制｜' + fmtTenure(totalInfo.years, totalInfo.months, totalInfo.days);
@@ -590,7 +595,8 @@
       // 兩制並計
       const oldInfo = calcMonths(startDate, switchDate);
       const newInfo = calcMonths(switchDate, endDate);
-      const oldPay  = calcSeveranceOld(oldInfo.totalMonths,  avgWage);
+      const oldChargeableMonths = oldInfo.years * 12 + oldInfo.months + (oldInfo.days > 0 ? 1 : 0);
+      const oldPay  = calcSeveranceOld(oldChargeableMonths,  avgWage);
       const newPay  = calcSeveranceNew(newInfo.totalMonths,  avgWage);
       severancePay  = oldPay + newPay;
 

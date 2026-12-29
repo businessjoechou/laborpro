@@ -15,7 +15,7 @@
 <meta name="description" content="依勞基法§24精準計算平日、休息日、國定假日及例假日加班費，2018修法後核實計算，含月加班時數合規檢查。免費使用，立即試算。">
 <link rel="canonical" href="https://labor.choulegal.com/overtime.html">
 <meta property="og:title" content="加班費計算機｜LaborPro">
-<meta property="og:description" content="依台灣勞基法§24、§36、§39計算加班費，涵蓋平日延長工時、休息日、國定假日及例假日，免費精確試算。">
+<meta property="og:description" content="依台灣勞動基準法§24、§36、§39、§40試算月薪制加班費，並提示例假出勤與月延長工時的適用邊界。">
 <meta name="keywords" content="加班費計算,勞基法加班費,平日加班,休息日加班,國定假日加班,例假日加班,勞基法第24條,勞基法第39條,台灣加班費">
 <meta name="robots" content="index, follow">
 <meta name="author" content="LaborPro">
@@ -219,7 +219,7 @@
     "@type": "SoftwareApplication",
     "name": "加班費計算機",
     "alternateName": "加班費試算工具｜LaborPro",
-    "description": "依台灣勞基法§24、§36、§39計算加班費，涵蓋平日延長工時、休息日、國定假日及例假日，2018 修法後核實計算，含月加班時數合規檢查。免費使用。",
+    "description": "依台灣勞動基準法§24、§36、§39、§40試算月薪制加班費，並提示例假出勤與月延長工時的適用邊界。",
     "url": "https://labor.choulegal.com/overtime.html",
     "applicationCategory": "FinanceApplication",
     "applicationSubCategory": "勞動法計算工具",
@@ -235,13 +235,13 @@
     "featureList": [
       "勞基法§24 平日延長工時加班費",
       "勞基法§24 休息日加班費（核實計算）",
-      "勞基法§39 國定假日及例假日加倍工資",
+      "勞動基準法§39國定假日工資與§40例假停止限制",
       "勞基法§36 一例一休制度判定",
       "月加班時數合規檢查"
     ],
     "provider": {
-      "@type": "Organization",
-      "name": "周全法律科技 ChouLegal",
+      "@type": "NGO",
+      "name": "台灣數位法治與AI教育推廣協會專案團隊（籌備中）",
       "url": "https://choulegal.com"
     }
   },
@@ -271,7 +271,7 @@
 
 <header>
   <a href="index.html" style="text-decoration:none;color:inherit">
-    <div class="parent-brand"><img class="cl-icon" src="choulegal-icon.svg" alt="周全法律科技">周全 <span>ChouLegal</span></div>
+    <div class="parent-brand"><img class="cl-icon" src="choulegal-icon.svg" alt="台灣數位法治與AI教育推廣協會專案團隊（籌備中）">周全 <span>台灣數位法治與AI教育推廣協會專案團隊（籌備中）</span></div>
     <div class="logo">Labor<span>Pro</span></div>
   </a>
   <div style="display:flex;align-items:center;gap:8px">
@@ -290,14 +290,14 @@
     <div class="step-header">
       <div class="step-label">Step 1 of 3 · 薪資資料</div>
       <h1 class="step-title">加班費計算機</h1>
-      <p class="step-sub">依勞基法§24、§36、§39計算各類加班費，涵蓋平日延長工時、休息日、國定假日及例假日。</p>
+      <p class="step-sub">依勞動基準法§24、§36、§39、§40試算月薪制加班費，並分開提示工資與出勤合法性。</p>
     </div>
 
     <div class="wizard">
       <div class="wizard-section-title">月薪設定</div>
 
       <div class="field-group">
-        <label>月薪（元）</label>
+        <label for="monthlySalary">月薪（元）</label>
         <input type="number" id="monthlySalary" placeholder="35000" min="0" inputmode="numeric" oninput="updateHourly()">
         <div class="hourly-display" id="hourlyDisplay">
           <span class="hourly-display-label">換算時薪（月薪 ÷ 30 ÷ 8）</span>
@@ -326,7 +326,7 @@
       <!-- 平日延長工時 -->
       <div class="ot-row">
         <div class="ot-row-header">
-          <div class="ot-row-title">平日延長工時</div>
+          <label class="ot-row-title" for="overtimeWeekday">平日延長工時</label>
           <span class="ot-row-badge badge-green">§24 第1項</span>
         </div>
         <div class="ot-row-desc">
@@ -340,7 +340,7 @@
       <!-- 休息日 -->
       <div class="ot-row">
         <div class="ot-row-header">
-          <div class="ot-row-title">休息日工作時數</div>
+          <label class="ot-row-title" for="overtimeRestDay">休息日工作時數</label>
           <span class="ot-row-badge badge-gold">§24 第2項</span>
         </div>
         <div class="ot-row-desc">
@@ -353,11 +353,11 @@
       <!-- 國定假日 -->
       <div class="ot-row">
         <div class="ot-row-header">
-          <div class="ot-row-title">國定假日工作時數</div>
+          <label class="ot-row-title" for="overtimeHoliday">國定假日工作時數</label>
           <span class="ot-row-badge badge-gold">§39 加倍</span>
         </div>
         <div class="ot-row-desc">
-          國定假日出勤，薪資加倍（時薪 × 2）。
+          本頁以月薪制試算：8 小時內另加給 1 日工資；超過 8 小時部分再依延長工時倍率計算。
         </div>
         <input type="number" id="overtimeHoliday" placeholder="0" min="0" step="0.5" inputmode="decimal">
       </div>
@@ -365,11 +365,11 @@
       <!-- 例假日 -->
       <div class="ot-row">
         <div class="ot-row-header">
-          <div class="ot-row-title">例假日工作時數</div>
-          <span class="ot-row-badge badge-red">§39 加倍 ⚠</span>
+          <label class="ot-row-title" for="overtimeSuspension">例假日工作時數</label>
+          <span class="ot-row-badge badge-red">§40 例外 ⚠</span>
         </div>
         <div class="ot-row-desc">
-          例假日（通常為每週日）原則上禁止出勤（§36）。如確有出勤，薪資加倍（時薪 × 2）。
+          例假不等同固定星期日。僅有天災、事變或突發事件等§40事由時得停止假期；本頁以月薪制的另加1日工資估算，並保留合規警示。
         </div>
         <input type="number" id="overtimeSuspension" placeholder="0" min="0" step="0.5" inputmode="decimal">
       </div>
@@ -430,14 +430,14 @@
     <!-- §32 月加班上限警告 -->
     <div class="danger-box" id="r_otCapWarn" style="display:none;">
       <strong>⚠ 超過每月加班時數上限</strong>
-      依勞基法§32，每月延長工時不得超過 46 小時。本期加班總時數已超過法定上限，您有權拒絕超時加班，雇主強制加班屬違法行為。
+      依勞動基準法§32，延長工時原則每月不得超過46小時；符合法定同意程序時仍須另看54小時及每3個月138小時上限。本頁只以46小時基準提示，不判定例外程序是否成立。
     </div>
 
     <!-- 月加班時數追蹤 -->
     <div class="result-card" id="r_otCapCard">
       <div class="result-card-title">月加班時數合規檢查 — §32</div>
       <div class="result-row">
-        <span class="result-row-label">本期加班總時數</span>
+        <span class="result-row-label">計入§32的延長工時</span>
         <span class="result-row-val" id="r_totalHours">—</span>
       </div>
       <div class="result-row">
@@ -454,7 +454,7 @@
     <div style="background:#eef8f2;border:1.5px solid var(--accent);border-radius:12px;padding:16px 20px;margin-bottom:14px;">
       <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:8px;">勞工權益提醒</div>
       <div style="font-size:12px;color:#1a3a28;line-height:1.9;">
-        · 加班費應隨次月薪資發放，雇主不得拖延或以補休取代（除勞工同意）<br>
+        · 加班費應依約定的工資給付日發放；改為補休須依勞工意願並約定期限<br>
         · 如薪資單上加班費低於本計算結果，可向勞工局申訴<br>
         · 保留出勤紀錄（打卡紀錄、班表照片）作為證據<br>
         · 勞檢申訴專線：1955
@@ -468,7 +468,8 @@
       · <strong>勞基法§24 第2項</strong>：休息日出勤，依實際時數核實計算，前2小時加給1⅓、第3小時起加給1⅔<br>
       · <strong>勞基法§32</strong>：每月延長工時不得超過46小時（經工會或勞資會議同意可至54小時，每3個月不得超過138小時）<br>
       · <strong>勞基法§36</strong>：勞工每7日應有2日休息，其中1日為例假，例假原則上不得出勤<br>
-      · <strong>勞基法§39</strong>：國定假日及例假日出勤，薪資加倍發給
+      · <strong>勞基法§39</strong>：國定假日經勞工同意出勤，工資加倍發給<br>
+      · <strong>勞基法§40</strong>：例假僅於天災、事變或突發事件等法定事由下得停止，並須加倍工資、事後補假及履行核備程序
     </div>
 
     <!-- 即時：本計算依據條文（接 Supabase law_corpus + diff layer） -->
@@ -476,6 +477,10 @@
          data-formula-ids="core-labor.overtime.calcWeekday,core-labor.overtime.calcRestDay,core-labor.overtime.calcHoliday"></div>
   </div>
 
+
+  <nav class="complete-catalog-nav" aria-label="更多法律工具">
+    <a href="https://people.choulegal.com/tools.html">瀏覽六大平台完整工具目錄 <span aria-hidden="true">→</span></a>
+  </nav>
 </main>
 
 <!-- Nav bar -->
@@ -585,7 +590,7 @@
   // 平日延長 §24 第 1 項
   // 前 2hr × 4/3；第 3-4hr × 5/3；逾 4hr 仍須照付（與 overtime-detail.html 口徑一致）
   // §32 僅規定雇主不得使勞工延長工時逾 4 小時、1 月累計逾 46 小時，違反屬行政責任；工資計算仍須給付
-  // §24 平日延長工時 / §24第2項休息日 / §39 國定例假
+  // §24 平日延長工時 / §24第2項休息日 / §39國定假日 / §40例假停止
   // Source of truth: monorepo @choulegal/core-labor.calcOvertimeCost
   // API：(monthlySalary, hours, type) → cost；type ∈ 'weekday'|'restday'|'holiday'|'mixed'
   // 法源解讀：§24 無 cap，§32 是工時上限不是費率上限，超時部分仍以 5/3 計（勞工視角）
@@ -619,7 +624,7 @@
       return '133%';
     }
     if (type === 'restday') return '133%/167%';
-    return '200%';
+    return '8小時內另加1日工資';
   }
 
   // ─── Main calculate ────────────────────────────────────────────────────────
@@ -684,15 +689,16 @@
     appendRow('休息日', '勞基法§24 第2項', overtimeRestDay, overtimeRestDay > 0 ? rateLabel('restday') : '—', rdPay, null);
 
     // Holiday
-    appendRow('國定假日', '勞基法§39', overtimeHoliday, overtimeHoliday > 0 ? '200%' : '—', holPay, null);
+    appendRow('國定假日', '勞動基準法§39', overtimeHoliday, overtimeHoliday > 0 ? '8小時內另加1日工資' : '—', holPay, null);
 
     // Suspension
-    appendRow('例假日', '勞基法§39 ⚠', overtimeSuspension, overtimeSuspension > 0 ? '200%' : '—', susPay, null);
+    appendRow('例假日', '勞動基準法§40 ⚠', overtimeSuspension, overtimeSuspension > 0 ? '8小時內另加1日工資' : '—', susPay, null);
 
     document.getElementById('r_subtotal').textContent = fmt(total);
 
     // §32 monthly OT cap check
-    const totalHours = overtimeWeekday + overtimeRestDay + overtimeHoliday + overtimeSuspension;
+    const totalHours = overtimeWeekday + overtimeRestDay +
+      Math.max(overtimeHoliday - 8, 0) + Math.max(overtimeSuspension - 8, 0);
     document.getElementById('r_totalHours').textContent = totalHours + ' 小時';
     const capEl = document.getElementById('r_capStatus');
     const capWarn = document.getElementById('r_otCapWarn');
@@ -700,7 +706,7 @@
       capEl.innerHTML = '<span style="color:var(--danger);font-weight:700;">⚠ 超標 ' + (totalHours - 46) + ' 小時</span>';
       capWarn.style.display = 'block';
     } else {
-      capEl.innerHTML = '<span style="color:var(--accent);font-weight:600;">✓ 合規</span>';
+      capEl.innerHTML = '<span style="color:var(--accent);font-weight:600;">未超過46小時基準</span>';
       capWarn.style.display = 'none';
     }
   }

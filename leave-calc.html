@@ -140,7 +140,7 @@
 
 <header>
   <a href="index.html" style="text-decoration:none;color:inherit">
-    <div class="parent-brand"><img class="cl-icon" src="choulegal-icon.svg" alt="周全法律科技">周全 <span>ChouLegal</span></div>
+    <div class="parent-brand"><img class="cl-icon" src="choulegal-icon.svg" alt="台灣數位法治與AI教育推廣協會專案團隊（籌備中）">周全 <span>台灣數位法治與AI教育推廣協會專案團隊（籌備中）</span></div>
     <div class="logo">Labor<span>Pro</span></div>
   </a>
   <div style="display:flex;align-items:center;gap:8px">
@@ -177,8 +177,13 @@
     <div class="wizard">
       <div class="wizard-section-title">薪資資料</div>
       <div class="field-group">
-        <label>月薪（元）</label>
+        <label for="salary">月薪（元）</label>
         <input type="number" id="salary" placeholder="50000" min="0" inputmode="numeric">
+      </div>
+      <div class="field-group">
+        <label for="confirmedUnusedLeave">目前紀錄可確認的未休特休日數</label>
+        <input type="number" id="confirmedUnusedLeave" placeholder="0" min="0" step="0.5" value="0" inputmode="decimal">
+        <span class="field-hint">請依雇主通知、工資清冊或特休紀錄填寫；本頁不把法定總日數自動視為全部未休。</span>
       </div>
     </div>
 
@@ -191,7 +196,7 @@
   <div class="step" id="step2">
     <div class="step-header">
       <div class="step-label">Step 2 of 3 · 假別明細</div>
-      <h1 class="step-title">各假別權益明細</h1>
+      <h2 class="step-title">各假別權益明細</h2>
       <p class="step-sub">以下依您的年資自動計算所有假別天數及薪資影響。</p>
     </div>
 
@@ -377,7 +382,7 @@
   <div class="step" id="step3">
     <div class="step-header">
       <div class="step-label">Step 3 of 3 · 總覽與分析</div>
-      <h1 class="step-title">年度假別權益總覽</h1>
+      <h2 class="step-title">年度假別權益總覽</h2>
       <p class="step-sub">彙整所有假別天數、薪資影響與未休折現分析。</p>
     </div>
 
@@ -401,7 +406,7 @@
 
     <!-- 特休未休折現 -->
     <div class="result-hero">
-      <div class="result-hero-label">特休未休折現金額（全數未休）</div>
+      <div class="result-hero-label">已確認未休特休的條件式折現</div>
       <div class="result-hero-amount" id="r_totalCash">—</div>
       <div class="result-hero-sub" id="r_totalCashSub">—</div>
     </div>
@@ -432,7 +437,7 @@
       <div class="notice-card-title">法律提醒</div>
       <p style="font-size:13px;line-height:1.8;color:var(--ink);">
         <strong>特休未休折現</strong>：年度終結或契約終止時，未休之特休日數，雇主應發給薪資（勞基法§38 IV）。<br><br>
-        <strong>特休排定權</strong>：特休由勞工排定之，雇主不得拒絕（勞基法§38 II）。<br><br>
+        <strong>特休排定權</strong>：特休原則由勞工排定；雇主基於企業經營上急迫需求或勞工因個人因素，得與他方協商調整（勞基法§38 II）。<br><br>
         <strong>病假扣薪限制</strong>：普通傷病假1年內未超過30日部分，薪資折半發給（勞工請假規則§4）。<br><br>
         <strong>生理假保障</strong>：每月得請1日生理假，全年請假日數未逾3日者，不併入病假計算，薪資減半發給（性平法§14）。
       </p>
@@ -498,6 +503,10 @@
     </div>
   </section>
 
+
+  <nav class="complete-catalog-nav" aria-label="更多法律工具">
+    <a href="https://people.choulegal.com/tools.html">瀏覽六大平台完整工具目錄 <span aria-hidden="true">→</span></a>
+  </nav>
 </main>
 
 <div class="nav-bar" id="navBar">
@@ -583,6 +592,7 @@
     state.startDate = document.getElementById('startDate').value;
     state.baseDate = document.getElementById('baseDate').value;
     state.salary = parseFloat(document.getElementById('salary').value);
+    state.confirmedUnusedLeave = parseFloat(document.getElementById('confirmedUnusedLeave').value) || 0;
   }
 
   function calculate() {
@@ -599,7 +609,10 @@
 
     // Annual leave
     document.getElementById('r_annualDays').textContent = annualDays + ' 天';
-    document.getElementById('r_annualCash').textContent = LP.fmt(annualDays * daily);
+    // 只採使用者依紀錄確認的未休日數。該數字可能包含依法協商遞延的前一年度日數，
+    // 因此不能用本期法定日數逕自截斷，也不能把本期總日數自動視為全部未休。
+    var confirmedUnused = state.confirmedUnusedLeave;
+    document.getElementById('r_annualCash').textContent = LP.fmt(confirmedUnused * daily);
 
     // Sick leave deduction (half pay = deduct half daily)
     document.getElementById('r_sickDeduct').textContent = LP.fmt(daily * 0.5);
@@ -655,10 +668,11 @@
       tbody.appendChild(tr);
     });
 
-    var cashTotal = state.annualDays * state.daily;
+    var cashTotal = state.confirmedUnusedLeave * state.daily;
     document.getElementById('r_totalCash').textContent = LP.fmt(cashTotal);
     document.getElementById('r_totalCashSub').textContent =
-      state.annualDays + ' 天特休 × 日薪 ' + LP.fmt(state.daily);
+      state.confirmedUnusedLeave + ' 天已確認未休特休 × 日薪近似值 ' + LP.fmt(state.daily) +
+      '；實際一日工資依勞動基準法施行細則§24-1及工資資料核對';
   }
 
   showStep(1);

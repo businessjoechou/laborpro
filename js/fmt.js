@@ -1,35 +1,43 @@
 /**
  * fmt.js — LaborPro 共用格式化工具
  */
-(function () {
-  function fmt(n) {
-    if (n == null || isNaN(n)) return '—';
-    return 'NT$ ' + Math.round(n).toLocaleString('zh-TW');
+(function attachLaborFormatters() {
+  "use strict";
+
+  function fmt(number) {
+    if (number == null || isNaN(number)) return "—";
+    return "NT$ " + Math.round(number).toLocaleString("zh-TW");
   }
 
-  function fmtNum(n) {
-    if (n == null || isNaN(n)) return '—';
-    return Math.round(n).toLocaleString('zh-TW');
+  function fmtNum(number) {
+    if (number == null || isNaN(number)) return "—";
+    return Math.round(number).toLocaleString("zh-TW");
   }
 
-  function fmtPercent(n, decimals) {
-    if (n == null || isNaN(n)) return '—';
-    return (n * 100).toFixed(decimals || 1) + '%';
+  function fmtPercent(number, decimals) {
+    if (number == null || isNaN(number)) return "—";
+    return (number * 100).toFixed(decimals == null ? 1 : decimals) + "%";
   }
 
-  function fmtTenure(y, m, d) {
+  function fmtTenure(years, months, days) {
     var parts = [];
-    if (y) parts.push(y + ' 年');
-    if (m) parts.push(m + ' 個月');
-    if (d) parts.push(d + ' 天');
-    return parts.join(' ') || '0 天';
+    if (years) parts.push(years + " 年");
+    if (months) parts.push(months + " 個月");
+    if (days) parts.push(days + " 天");
+    return parts.join(" ") || "0 天";
   }
 
-  function fmtDate(dateStr) {
-    if (!dateStr) return '—';
-    var parse = (window.LaborPro && window.LaborPro.parseDateTW) || function (s) { return new Date(s); };
-    var d = parse(dateStr);
-    return d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate();
+  function fmtDate(dateString) {
+    if (!dateString) return "—";
+    var parse = (
+      window.LaborPro &&
+      typeof window.LaborPro.parseDateTW === "function"
+    )
+      ? window.LaborPro.parseDateTW
+      : function parseFallback(value) { return new Date(value); };
+    var date = parse(dateString);
+    if (!(date instanceof Date) || Number.isNaN(date.getTime())) return "—";
+    return date.getFullYear() + "/" + (date.getMonth() + 1) + "/" + date.getDate();
   }
 
   window.LaborPro = window.LaborPro || {};

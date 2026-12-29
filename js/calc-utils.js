@@ -95,10 +95,11 @@
 
   /**
    * 舊制資遣費（勞基法§17）
-   * 每滿1年 = 1個月平均薪資，不足1年按比例，無上限
+   * 每滿1年 = 1個月平均工資；剩餘月數按比例，未滿1個月以1個月計，無上限。
+   * calendarServiceMonths 應採月曆年／月拆分，尚有日數時先加計1個月。
    */
-  function calcSeveranceOld(totalMonths, avgWage) {
-    var raw = totalMonths / 12;
+  function calcSeveranceOld(calendarServiceMonths, avgWage) {
+    var raw = Math.ceil(calendarServiceMonths) / 12;
     return raw * avgWage;
   }
 
@@ -311,8 +312,8 @@
     nhiEmployee: 0.30,
     /** 勞退月提繳費率 6%（勞退條例§14） */
     pension: 0.06,
-    /** 健保平均眷屬口數（2024 衛福部公告） */
-    nhiAvgDependents: 0.58,
+    /** 健保平均眷屬口數（自 2024/1/1 起為 0.56；115 年健保負擔金額表沿用） */
+    nhiAvgDependents: 0.56,
   };
 
   /**
@@ -364,7 +365,7 @@
    * - 健保：NHI_BRACKETS_2026（58 級，上限 313,000）
    *
    * @param {number} monthlySalary 月薪（實際薪資）
-   * @param {number} dependents    眷屬人數（會投保在本員工名下者）；若為 null 則套用平均 0.58 人
+   * @param {number} dependents    眷屬人數（會投保在本員工名下者）；若為 null 則套用平均 0.56 人
    * @returns {{ laborIns, laborAccident, nhi, pension, total, bracket, nhiBracket }}
    */
   function calcEmployerInsuranceCost(monthlySalary, dependents) {
@@ -380,7 +381,7 @@
     var laborIns = Math.round(bracket * R.labor * R.laborEmployer);
     // 職災保險使用獨立分級表（非勞保 11 級）
     var laborAccident = Math.round(workInjuryBracket * R.accident);
-    // 健保本人 + 眷屬：實務上眷屬以平均 0.58 人計；超過 3 口者以 3 口封頂（健保法§27）
+    // 健保本人 + 眷屬：投保單位負擔以平均 0.56 眷口計；超過 3 口者以 3 口封頂（健保法§27）
     var effectiveDep = Math.min(depCount, 3);
     var nhi = Math.round(nhiBracket * R.nhi * R.nhiEmployer * (1 + effectiveDep));
     // 勞退使用獨立分級表（上限 150,000）

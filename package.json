@@ -4,7 +4,8 @@
   "description": "LaborPro — 中華民國勞基法計算機",
   "private": true,
   "scripts": {
-    "build:core": "node scripts/build-core-bundle.mjs"
+    "build:core": "node scripts/build-core-bundle.mjs",
+    "test": "node ../../scripts/test-static-app.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.28.0"

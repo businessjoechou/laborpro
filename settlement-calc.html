@@ -8,8 +8,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>離職結算檢查表｜LaborPro</title>
-<meta name="twitter:description" content="依台灣勞基法逐項計算離職時應領與應扣款項，含未付薪資、特休折現、資遣費、預告薪資、勞健保扣繳，支援資遣、自願離職、退休等5種離職類型。">
-<meta name="description" content="依台灣勞基法逐項計算離職時應領與應扣款項，含未付薪資、特休折現、資遣費、預告薪資、勞健保扣繳，支援資遣、自願離職、退休等5種離職類型。">
+<meta name="twitter:description" content="依使用者輸入整理離職結算項目；資遣費與預告期間工資為條件式試算，退休金、年終及未休假不自動推定。">
+<meta name="description" content="依使用者輸入整理離職結算項目；資遣費與預告期間工資為條件式試算，退休金、年終及未休假不自動推定。">
 <meta name="keywords" content="離職結算,離職應領款項,資遣費計算,特休未休折現,預告薪資,勞保自付額,健保自付額,台灣勞基法離職">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://labor.choulegal.com/settlement-calc.html">
@@ -220,7 +220,7 @@
 
 <header>
   <a href="index.html" style="text-decoration:none;color:inherit">
-    <div class="parent-brand"><img class="cl-icon" src="choulegal-icon.svg" alt="周全法律科技">周全 <span>ChouLegal</span></div>
+    <div class="parent-brand"><img class="cl-icon" src="choulegal-icon.svg" alt="台灣數位法治與AI教育推廣協會專案團隊（籌備中）">周全 <span>台灣數位法治與AI教育推廣協會專案團隊（籌備中）</span></div>
     <div class="logo">Labor<span>Pro</span></div>
   </a>
   <div style="display:flex;align-items:center;gap:8px">
@@ -296,11 +296,11 @@
         <input type="date" id="endDate" aria-label="離職日期">
       </div>
       <div class="field-group">
-        <label>月薪（元） <span class="hint">含經常性給與</span></label>
+        <label for="salary">月薪（元） <span class="hint">含經常性給與</span></label>
         <input type="number" id="salary" placeholder="50000" min="0" inputmode="numeric">
       </div>
       <div class="field-group">
-        <label>適用退休金制度</label>
+        <label for="regime">適用退休金制度</label>
         <div class="select-wrap">
           <select id="regime">
             <option value="new">新制（勞退條例）</option>
@@ -313,15 +313,15 @@
     <div class="wizard">
       <div class="wizard-section-title">選填項目</div>
       <div class="field-group">
-        <label>未休特休天數 <span class="hint">留空則自動計算全數未休</span></label>
-        <input type="number" id="unusedLeave" placeholder="自動計算" min="0" inputmode="numeric">
+        <label for="unusedLeave">經紀錄確認的未休特休天數 <span class="hint">未確認請填 0；不以法定總日數推定全部未休</span></label>
+        <input type="number" id="unusedLeave" placeholder="0" min="0" inputmode="numeric" value="0">
       </div>
       <div class="field-group">
-        <label>加班費結餘（元） <span class="hint">選填</span></label>
+        <label for="overtimePay">加班費結餘（元） <span class="hint">選填</span></label>
         <input type="number" id="overtimePay" placeholder="0" min="0" inputmode="numeric">
       </div>
       <div class="field-group">
-        <label>競業禁止補償金（元） <span class="hint">選填，若有約定</span></label>
+        <label for="nonCompete">競業禁止補償金（元） <span class="hint">選填，若有約定</span></label>
         <input type="number" id="nonCompete" placeholder="0" min="0" inputmode="numeric">
       </div>
     </div>
@@ -335,7 +335,7 @@
   <div class="step" id="step2">
     <div class="step-header">
       <div class="step-label">Step 2 of 3 · 逐項計算</div>
-      <h1 class="step-title">結算款項明細</h1>
+      <h2 class="step-title">結算款項明細</h2>
       <p class="step-sub" id="step2Sub">依離職類型逐項列出應領與應扣款項。</p>
     </div>
 
@@ -429,20 +429,20 @@
       </div>
     </div>
 
-    <!-- 年終獎金比例 -->
+    <!-- 年終獎金不自動推定 -->
     <div class="result-card">
-      <div class="result-card-title">年終獎金比例</div>
+      <div class="result-card-title">年終獎金｜須另核對</div>
       <div class="result-row">
         <span class="result-row-label">本年度服務月份</span>
         <span class="result-row-val" id="r_servedMonths">—</span>
       </div>
       <div class="result-row">
         <span class="result-row-label">按比例應領</span>
-        <span class="result-row-val" id="r_bonusRatio">—</span>
+        <span class="result-row-val" id="r_bonusRatio">不自動試算</span>
       </div>
       <div class="result-row">
         <span class="result-row-label">估算金額（以1個月計）</span>
-        <span class="result-row-val highlight" id="r_bonusAmount">—</span>
+        <span class="result-row-val highlight" id="r_bonusAmount">NT$ 0</span>
       </div>
     </div>
 
@@ -477,7 +477,7 @@
         <span class="result-row-val danger" id="r_totalDeduct">—</span>
       </div>
       <p style="font-size:11px;color:var(--muted);margin-top:10px;line-height:1.6;">
-        註：勞保按日計算（費率12%含就保1%，勞工自付20%）；健保以月為單位，月中離職不扣當月健保（由下個投保單位負責），月底最後一天離職才扣整月。實際金額依投保級距而定。
+        註：一般受僱勞工之勞保普通事故 11.5% 加就保 1%，合計 12.5%，勞工負擔 20%，並按加保日數計算；健保計費仍須依轉出日、當月最後投保單位及健保署規則核對。本頁只做一般情境估算。
       </p>
     </div>
   </div>
@@ -486,7 +486,7 @@
   <div class="step" id="step3">
     <div class="step-header">
       <div class="step-label">Step 3 of 3 · 結算總覽</div>
-      <h1 class="step-title">淨應領金額</h1>
+      <h2 class="step-title">淨應領金額</h2>
       <p class="step-sub">彙總所有應領與應扣項目的最終結算金額。</p>
     </div>
 
@@ -589,6 +589,10 @@
     </div>
   </section>
 
+
+  <nav class="complete-catalog-nav" aria-label="更多法律工具">
+    <a href="https://people.choulegal.com/tools.html">瀏覽六大平台完整工具目錄 <span aria-hidden="true">→</span></a>
+  </nav>
 </main>
 
 <div class="nav-bar" id="navBar">
@@ -694,7 +698,8 @@
     var info = LP.calcMonths(state.startDate, state.endDate);
     var daily = LP.getDailyRate(state.salary);
     var annualDays = LP.getAnnualLeaveDays(info.fullCalendarMonths);
-    var unusedDays = state.unusedLeaveManual !== null ? state.unusedLeaveManual : annualDays;
+    // 只採使用者依工資清冊／特休紀錄確認的未休日數；不得推定法定總日數全數未休。
+    var unusedDays = state.unusedLeaveManual !== null ? state.unusedLeaveManual : 0;
 
     state.info = info;
     state.daily = daily;
@@ -732,15 +737,14 @@
     state.leaveCash = leaveCash;
     document.getElementById('r_leaveCash').textContent = LP.fmt(leaveCash);
 
-    // 資遣費（layoff, retire）
-    var hasSeverance = state.sepType === 'layoff' || state.sepType === 'retire';
+    // 資遣費只在使用者選擇資遣時試算；退休金適用不同制度與要件，不得套用資遣公式。
+    var hasSeverance = state.sepType === 'layoff';
     var sevCard = document.getElementById('severanceCard');
     state.severancePay = 0;
     if (hasSeverance) {
       sevCard.style.display = 'block';
       var isNew = state.regime === 'new';
-      document.getElementById('severanceTitle').textContent =
-        state.sepType === 'retire' ? '退休金' : '資遣費';
+      document.getElementById('severanceTitle').textContent = '資遣費條件式試算';
       document.getElementById('r_regime').textContent =
         isNew ? '新制（勞退條例§12）' : '舊制（勞基法§17）';
 
@@ -755,8 +759,10 @@
           : baseMonths * state.salary;
       } else {
         baseMonths = info.totalMonths / 12;
+        var oldChargeableMonths = info.years * 12 + info.months + (info.days > 0 ? 1 : 0);
+        baseMonths = oldChargeableMonths / 12;
         amount = (window.LaborPro && typeof LaborPro.calcSeveranceOld === 'function')
-          ? LaborPro.calcSeveranceOld(info.totalMonths, state.salary)
+          ? LaborPro.calcSeveranceOld(oldChargeableMonths, state.salary)
           : baseMonths * state.salary;
       }
       state.severancePay = amount;
@@ -779,25 +785,13 @@
       noticeCard.style.display = 'none';
     }
 
-    // 年終獎金比例
-    var endMonth = endD.getMonth() + 1; // 1-12
-    var servedMonths = endMonth; // 簡化：假設年初開始計
-    // More accurate: from Jan 1 or startDate of this year
-    var yearStart = new Date(endD.getFullYear(), 0, 1);
-    var actualStart = new Date(state.startDate);
-    var fromDate = actualStart > yearStart ? actualStart : yearStart;
-    var servedInfo = LP.calcMonths(
-      fromDate.toISOString().split('T')[0],
-      state.endDate
-    );
-    servedMonths = Math.min(Math.round(servedInfo.totalMonths * 10) / 10, 12);
-    var bonusRatio = servedMonths / 12;
-    var bonusAmount = state.salary * bonusRatio;
-    state.bonusAmount = bonusAmount;
-    state.servedMonths = servedMonths;
-    document.getElementById('r_servedMonths').textContent = servedMonths.toFixed(1) + ' 個月';
-    document.getElementById('r_bonusRatio').textContent = (bonusRatio * 100).toFixed(1) + '%';
-    document.getElementById('r_bonusAmount').textContent = LP.fmt(bonusAmount);
+    // 年終獎金是否為工資、是否按比例發給，須依契約、工作規則與給付慣例判斷。
+    // 本頁不以在職月數自動創設請求金額。
+    state.bonusAmount = 0;
+    state.servedMonths = 0;
+    document.getElementById('r_servedMonths').textContent = '須核對契約／工作規則';
+    document.getElementById('r_bonusRatio').textContent = '不自動試算';
+    document.getElementById('r_bonusAmount').textContent = LP.fmt(0);
 
     // 加班費 & 競業禁止
     var extraCard = document.getElementById('extraCard');
@@ -851,7 +845,6 @@
     if (state.noticePay > 0) {
       addItems.push({ label: '預告薪資', amount: state.noticePay });
     }
-    addItems.push({ label: '年終獎金比例', amount: state.bonusAmount });
     if (state.overtimePay > 0) {
       addItems.push({ label: '加班費結餘', amount: state.overtimePay });
     }

@@ -57,9 +57,9 @@
   "name": "如何檢查薪資單是否正確",
   "description": "三步驟核對本薪、加班費、勞健保扣款，自動比對應領與實領差異。",
   "step": [
-    {"@type": "HowToStep", "position": 1, "name": "輸入基本薪資資訊", "text": "填入勞動契約上約定的月薪、本月實際工作天數、本月應工作天數（預設 22 天）。系統將以此推算應領本薪基準。"},
+    {"@type": "HowToStep", "position": 1, "name": "輸入基本薪資資訊", "text": "填入勞動契約約定月薪、本月實際工作天數及排定工作天數。只有實際工作天數不少於排定工作天數時，系統才以約定月薪核對本薪；如有缺勤，須另依假別、契約及合法扣薪方式核對，不採月薪按工作日數直接折算的通用公式。"},
     {"@type": "HowToStep", "position": 2, "name": "輸入薪資單明細", "text": "照薪資單逐項輸入：本薪、加班費、全勤獎金、其他加項；勞保自付額、健保自付額、所得稅預扣、其他扣項；以及薪資單顯示的最終實領金額。"},
-    {"@type": "HowToStep", "position": 3, "name": "查看核對結果", "text": "系統依勞基法§22-§24 與 2026 年勞健保級距表自動比對：應發合計、應扣合計、計算應實領、實際差異。並驗證勞保（約 2.5%）、健保（約 1.55%）扣款是否符合級距，標示可能高薪低報之疑義。"}
+    {"@type": "HowToStep", "position": 3, "name": "查看核對結果", "text": "系統依勞基法§22-§24 與 2026 年勞健保級距表比對：應發合計、應扣合計、計算應實領、實際差異。勞保約 2.5%、健保本人約 1.551% 僅供初步比對；投保類別、加退保日及健保眷口數仍須另行核對。"}
   ]
 }
 </script>
@@ -70,12 +70,12 @@
   "mainEntity": [
     {"@type": "Question", "name": "薪資單可以只給一張紙寫總額嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不可以。依勞動基準法§23 第 1 項，工資之給付除當事人有特別約定或按月預付者外，每月至少定期發給 2 次，並應提供工資各項目計算方式明細。雇主必須提供完整的工資項目明細（薪資單），列明本薪、加班費、各項加給、扣款項目與計算方式。僅給總額而未提供明細違反§23，可依§79 處 2 萬至 100 萬元罰鍰。"}},
     {"@type": "Question", "name": "加班費怎麼算？平日、休息日、例假日有什麼不同？", "acceptedAnswer": {"@type": "Answer", "text": "依勞基法§24：(1) 平日延長工時前 2 小時加給 1/3 以上、再延 2 小時加給 2/3 以上、依§32 第 4 項天災事變則加倍發給。(2) 休息日工作前 2 小時另加給 1 又 1/3 以上、超過 2 小時另加給 1 又 2/3 以上（§24 第 2 項）。(3) 例假日及國定假日依§39 加倍發給。簡言之：平日加班 1.33x/1.66x、休息日 2.33x/2.66x、例假日 2x。"}},
-    {"@type": "Question", "name": "勞保自付額如何計算？", "acceptedAnswer": {"@type": "Answer", "text": "勞工保險普通事故保險費率為 12% + 就業保險 1% = 13%（含就保），勞工自付 20%，故勞工自付率約為 12.5% × 20% = 2.5%（依年度費率調整）。例如投保薪資 45,800 元 × 2.5% = 約 1,145 元。本工具依 2026 年勞保投保薪資分級表（11 級，29,500 至 45,800 元）自動推估正確扣款。"}},
-    {"@type": "Question", "name": "健保自付額如何計算？眷屬怎麼處理？", "acceptedAnswer": {"@type": "Answer", "text": "全民健保保險費率為 5.17%，受僱者本人自付 30%，故本人自付率約為 5.17% × 30% ≈ 1.551%。每名眷屬另加收同額（最多計 3 口）。例如投保 45,800 元 × 1.55% = 約 710 元（本人）；含 1 名眷屬則扣 2 份共約 1,420 元。本工具會自動偵測扣款是否為本人自付額的整數倍，判斷眷屬人數。"}},
-    {"@type": "Question", "name": "雇主可以從薪資單扣遲到費、罰款嗎？", "acceptedAnswer": {"@type": "Answer", "text": "依勞基法§22 第 2 項，工資應全額直接給付勞工，但法令另有規定或勞雇雙方另有約定者不在此限。實務上：(1) 遲到對應時段未提供勞務之扣薪屬合理（不工作不給薪）；(2) 但「罰款」性質之扣款違反§22 全額給付原則，除非工作規則明定且勞工同意，否則違法。雇主不得任意以「罰款」名義剋扣薪資。"}},
+    {"@type": "Question", "name": "勞保自付額如何計算？", "acceptedAnswer": {"@type": "Answer", "text": "一般受僱且同時參加勞保與就保者，2026 年勞保普通事故費率為 11.5%，就業保險費率為 1%，合計 12.5%；被保險人負擔 20%，因此月投保薪資的初步自付率為 2.5%。例如月投保薪資 45,800 元，官方 115 年一般單位分擔表所列勞工全月負擔為 1,145 元。不同投保身分或未滿整月的金額可能不同，本工具只做一般受僱、全月情境比對。"}},
+    {"@type": "Question", "name": "健保自付額如何計算？眷屬怎麼處理？", "acceptedAnswer": {"@type": "Answer", "text": "全民健保保險費率為 5.17%，受僱者本人負擔 30%，本人初步自付率約為 1.551%。每名依附眷屬另計同額，最多計 3 名眷屬。例如投保金額 45,800 元，官方 115 年受僱者負擔表所列本人為 710 元、本人加 1 眷口為 1,420 元。本工具只能指出扣款是否接近本人單位保費的整數倍，不能據此確認實際眷屬人數或投保正確性。"}},
+    {"@type": "Question", "name": "雇主可以從薪資單扣遲到費、罰款或損害賠償嗎？", "acceptedAnswer": {"@type": "Answer", "text": "勞動基準法第22條要求工資全額直接給付，第26條並禁止預扣工資作為違約金或賠償費用。未提供勞務時段是否扣薪、如何換算，仍須依假別、工資約定與實際時數核對；工作規則或概括同意不當然使懲罰性罰款或預扣損害賠償合法。本工具只列出薪資單扣項，不替扣款作合法性結論。"}},
     {"@type": "Question", "name": "發現薪資單金額有誤，怎麼處理？", "acceptedAnswer": {"@type": "Answer", "text": "建議步驟：(1) 先以書面（存證信函或書面信件）向雇主反映差異，並要求書面說明計算方式，保留溝通紀錄；(2) 撥打 1955 勞工諮詢專線免費諮詢；(3) 向公司所在地縣市勞工局申訴或申請勞資爭議調解；(4) 準備證據：薪資單影本、銀行轉帳紀錄、勞動契約、出勤打卡紀錄。雇主短付工資違反§22，可處 2 萬至 100 萬元罰鍰（§79）。"}},
     {"@type": "Question", "name": "薪資單應該保存多久？", "acceptedAnswer": {"@type": "Answer", "text": "依勞動基準法§23 第 2 項，雇主應置備勞工工資清冊，將發放工資、工資各項目計算方式明細、工資總額等事項記入；工資清冊應保存 5 年。勞工本人也建議自行保存薪資單與銀行入帳紀錄至少 5 年，以備日後爭議或申報所得稅查核之用。"}},
-    {"@type": "Question", "name": "高薪低報是什麼？對勞工有什麼影響？", "acceptedAnswer": {"@type": "Answer", "text": "高薪低報指雇主將實際薪資較高的勞工以較低投保薪資申報勞健保，違反勞工保險條例§14（投保薪資應覈實申報）與全民健康保險法§20。對勞工的影響：(1) 老年給付、傷病給付、職災給付等以投保薪資計算之給付被低估；(2) 育嬰留停津貼（投保薪資 80%）金額減少；(3) 勞退提繳基數降低，退休金少領。本工具會比對薪資單扣款是否低於應有金額，標示可能高薪低報之疑義。"}}
+    {"@type": "Question", "name": "高薪低報是什麼？對勞工有什麼影響？", "acceptedAnswer": {"@type": "Answer", "text": "高薪低報是實際月薪資總額與申報投保薪資不相符的情形，可能影響以投保薪資計算的給付與勞退提繳。單憑薪資單扣款金額不能確認是否低報，還要核對勞保局投保紀錄、投保類別、加退保日與各項薪資是否屬月薪資總額。本工具只顯示與一般受僱全月表的金額差異。"}}
   ]
 }
 </script>
@@ -234,7 +234,7 @@
 
 <header>
   <a href="index.html" style="text-decoration:none;color:inherit">
-    <div class="parent-brand"><img class="cl-icon" src="choulegal-icon.svg" alt="周全法律科技">周全 <span>ChouLegal</span></div>
+    <div class="parent-brand"><img class="cl-icon" src="choulegal-icon.svg" alt="台灣數位法治與AI教育推廣協會專案團隊（籌備中）">周全 <span>台灣數位法治與AI教育推廣協會專案團隊（籌備中）</span></div>
     <div class="logo">Labor<span>Pro</span></div>
   </a>
   <div style="display:flex;align-items:center;gap:8px">
@@ -260,19 +260,19 @@
       <div class="wizard-section-title">基本薪資設定</div>
 
       <div class="field-group">
-        <label>約定月薪（元）</label>
+        <label for="agreedSalary">約定月薪（元）</label>
         <input type="number" id="agreedSalary" placeholder="35000" min="0" inputmode="numeric">
         <span class="field-hint">勞動契約上約定的每月薪資總額（不含加班費）。</span>
       </div>
 
       <div class="field-group">
-        <label>本月實際工作天數</label>
+        <label for="actualDays">本月實際工作天數</label>
         <input type="number" id="actualDays" placeholder="22" min="0" max="31" inputmode="numeric">
         <span class="field-hint">本月實際出勤的工作天數。</span>
       </div>
 
       <div class="field-group">
-        <label>本月應工作天數</label>
+        <label for="expectedDays">本月應工作天數</label>
         <input type="number" id="expectedDays" placeholder="22" min="1" max="31" value="22" inputmode="numeric">
         <span class="field-hint">本月排定的應出勤天數（預設 22 天）。</span>
       </div>
@@ -287,7 +287,7 @@
   <div class="step" id="step2">
     <div class="step-header">
       <div class="step-label">Step 2 of 3 · 薪資單明細</div>
-      <h1 class="step-title">輸入薪資單明細</h1>
+      <h2 class="step-title">輸入薪資單明細</h2>
       <p class="step-sub">照著薪資單上的金額逐項輸入，系統將自動核對每筆數字。</p>
     </div>
 
@@ -295,24 +295,24 @@
       <div class="wizard-section-title">應發項目</div>
 
       <div class="field-group">
-        <label>本薪（元）</label>
+        <label for="basePay">本薪（元）</label>
         <input type="number" id="basePay" placeholder="35000" min="0" inputmode="numeric">
         <span class="field-hint">薪資單上顯示的本薪金額。</span>
       </div>
 
       <div class="field-group">
-        <label>加班費（元）</label>
+        <label for="otPay">加班費（元）</label>
         <input type="number" id="otPay" placeholder="0" min="0" inputmode="numeric">
         <span class="field-hint">薪資單上顯示的加班費金額。</span>
       </div>
 
       <div class="field-group">
-        <label>全勤獎金（元）</label>
+        <label for="attendanceBonus">全勤獎金（元）</label>
         <input type="number" id="attendanceBonus" placeholder="0" min="0" inputmode="numeric">
       </div>
 
       <div class="field-group">
-        <label>其他加項（元）</label>
+        <label for="otherAdd">其他加項（元）</label>
         <input type="number" id="otherAdd" placeholder="0" min="0" inputmode="numeric">
         <span class="field-hint">津貼、獎金等其他應發項目合計。</span>
       </div>
@@ -322,24 +322,24 @@
       </div>
 
       <div class="field-group">
-        <label>勞保自付額（元）</label>
+        <label for="laborIns">勞保自付額（元）</label>
         <input type="number" id="laborIns" placeholder="0" min="0" inputmode="numeric">
         <span class="field-hint">薪資單上的勞保扣款（勞工自付 20%）。</span>
       </div>
 
       <div class="field-group">
-        <label>健保自付額（元）</label>
+        <label for="healthIns">健保自付額（元）</label>
         <input type="number" id="healthIns" placeholder="0" min="0" inputmode="numeric">
         <span class="field-hint">薪資單上的健保扣款（勞工自付 30%，含眷屬）。</span>
       </div>
 
       <div class="field-group">
-        <label>所得稅預扣（元）</label>
+        <label for="taxWithhold">所得稅預扣（元）</label>
         <input type="number" id="taxWithhold" placeholder="0" min="0" inputmode="numeric">
       </div>
 
       <div class="field-group">
-        <label>其他扣項（元）</label>
+        <label for="otherDeduct">其他扣項（元）</label>
         <input type="number" id="otherDeduct" placeholder="0" min="0" inputmode="numeric">
         <span class="field-hint">請假扣款、借支扣還等其他扣款合計。</span>
       </div>
@@ -349,7 +349,7 @@
       </div>
 
       <div class="field-group">
-        <label>薪資單實領金額（元）</label>
+        <label for="netPay">薪資單實領金額（元）</label>
         <input type="number" id="netPay" placeholder="30000" min="0" inputmode="numeric">
         <span class="field-hint">薪資單上顯示的最終實領（入帳）金額。</span>
       </div>
@@ -360,7 +360,7 @@
   <div class="step" id="step3">
     <div class="step-header">
       <div class="step-label">Step 3 of 3 · 檢查結果</div>
-      <h1 class="step-title">薪資單核對結果</h1>
+      <h2 class="step-title">薪資單核對結果</h2>
       <p class="step-sub">以下為系統自動核算結果，與您薪資單的差異比對。</p>
     </div>
 
@@ -424,7 +424,7 @@
 
     <!-- 勞保級距檢查 -->
     <div class="result-card" id="r_laborInsCard">
-      <div class="result-card-title">勞保投保級距驗證</div>
+      <div class="result-card-title">勞保投保級距比對</div>
       <div class="result-row">
         <span class="result-row-label">推估投保薪資</span>
         <span class="result-row-val" id="r_laborBracket">—</span>
@@ -445,7 +445,7 @@
 
     <!-- 健保級距檢查 -->
     <div class="result-card" id="r_healthInsCard">
-      <div class="result-card-title">健保投保級距驗證</div>
+      <div class="result-card-title">健保投保級距比對</div>
       <div class="result-row">
         <span class="result-row-label">推估投保薪資</span>
         <span class="result-row-val" id="r_healthBracket">—</span>
@@ -463,7 +463,7 @@
         <span class="result-row-val" id="r_healthStatus">—</span>
       </div>
       <div style="margin-top:10px;font-size:11px;color:var(--muted);line-height:1.7;">
-        * 健保自付額會因眷屬人數不同而增加（每多一名眷屬加收同額），若扣款為本人自付額的整數倍，通常為正常。
+        * 健保自付額會因眷屬人數不同而增加。接近本人單位額的整數倍只代表金額可能對應某個眷口數，仍須以健保投保資料核對。
       </div>
     </div>
 
@@ -498,7 +498,7 @@
     <ol style="padding-left:20px;color:var(--ink);font-size:13px;line-height:1.9">
       <li><strong>輸入基本薪資資訊：</strong>填入勞動契約上約定的月薪、本月實際工作天數、本月應工作天數（預設 22 天）。系統將以此推算應領本薪基準。</li>
       <li><strong>輸入薪資單明細：</strong>照薪資單逐項輸入：本薪、加班費、全勤獎金、其他加項；勞保自付額、健保自付額、所得稅預扣、其他扣項；以及薪資單顯示的最終實領金額。</li>
-      <li><strong>查看核對結果：</strong>系統依勞基法&sect;22-&sect;24 與 2026 年勞健保級距表自動比對：應發合計、應扣合計、計算應實領、實際差異。並驗證勞保（約 2.5%）、健保（約 1.55%）扣款是否符合級距，標示可能高薪低報之疑義。</li>
+      <li><strong>查看核對結果：</strong>系統依勞基法&sect;22-&sect;24 與 2026 年勞健保級距表比對應發、應扣與實領差異。勞保約 2.5%、健保本人約 1.551% 僅供一般受僱、全月情境初步比對；仍須核對投保類別、加退保日與健保眷口數。</li>
     </ol>
   </section>
 
@@ -515,15 +515,15 @@
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
       <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">勞保自付額如何計算？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">勞工保險普通事故保險費率為 12% + 就業保險 1% = 13%（含就保），勞工自付 20%，故勞工自付率約為 12.5% × 20% = 2.5%（依年度費率調整）。例如投保薪資 45,800 元 × 2.5% = 約 1,145 元。本工具依 2026 年勞保投保薪資分級表（11 級，29,500 至 45,800 元）自動推估正確扣款。</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">一般受僱且同時參加勞保與就保者，2026 年勞保普通事故費率為 11.5%，就業保險費率為 1%，合計 12.5%；被保險人負擔 20%，因此月投保薪資的初步自付率為 2.5%。例如月投保薪資 45,800 元，官方 115 年一般單位分擔表所列勞工全月負擔為 1,145 元。不同投保身分或未滿整月的金額可能不同，本工具只做一般受僱、全月情境比對。</div>
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
       <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">健保自付額如何計算？眷屬怎麼處理？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">全民健保保險費率為 5.17%，受僱者本人自付 30%，故本人自付率約為 5.17% × 30% ≈ 1.551%。每名眷屬另加收同額（最多計 3 口）。例如投保 45,800 元 × 1.55% = 約 710 元（本人）；含 1 名眷屬則扣 2 份共約 1,420 元。本工具會自動偵測扣款是否為本人自付額的整數倍，判斷眷屬人數。</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">全民健保保險費率為 5.17%，受僱者本人負擔 30%，本人初步自付率約為 1.551%。每名依附眷屬另計同額，最多計 3 名眷屬。例如投保金額 45,800 元，官方 115 年受僱者負擔表所列本人為 710 元、本人加 1 眷口為 1,420 元。本工具只能指出扣款是否接近本人單位保費的整數倍，不能據此確認實際眷屬人數或投保正確性。</div>
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
       <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">雇主可以從薪資單扣遲到費、罰款嗎？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">依勞基法&sect;22 第 2 項，工資應全額直接給付勞工，但法令另有規定或勞雇雙方另有約定者不在此限。實務上：(1) 遲到對應時段未提供勞務之扣薪屬合理（不工作不給薪）；(2) 但「罰款」性質之扣款違反&sect;22 全額給付原則，除非工作規則明定且勞工同意，否則違法。雇主不得任意以「罰款」名義剋扣薪資。</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">勞動基準法&sect;22要求工資全額直接給付，&sect;26並禁止預扣工資作為違約金或賠償費用。未提供勞務時段是否扣薪、如何換算，仍須依假別、工資約定與實際時數核對；工作規則或概括同意不當然使懲罰性罰款或預扣損害賠償合法。本工具只列出扣項，不替扣款作合法性結論。</div>
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
       <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">發現薪資單金額有誤，怎麼處理？</div>
@@ -535,10 +535,14 @@
     </div>
     <div style="padding:14px 0">
       <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">高薪低報是什麼？對勞工有什麼影響？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">高薪低報指雇主將實際薪資較高的勞工以較低投保薪資申報勞健保，違反勞工保險條例&sect;14（投保薪資應覈實申報）與全民健康保險法&sect;20。對勞工的影響：(1) 老年給付、傷病給付、職災給付等以投保薪資計算之給付被低估；(2) 育嬰留停津貼（投保薪資 80%）金額減少；(3) 勞退提繳基數降低，退休金少領。本工具會比對薪資單扣款是否低於應有金額，標示可能高薪低報之疑義。</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">高薪低報是實際月薪資總額與申報投保薪資不相符的情形，可能影響以投保薪資計算的給付與勞退提繳。單憑薪資單扣款金額不能確認是否低報，還要核對勞保局投保紀錄、投保類別、加退保日與各項薪資是否屬月薪資總額。本工具只顯示與一般受僱全月表的金額差異。</div>
     </div>
   </section>
 
+
+  <nav class="complete-catalog-nav" aria-label="更多法律工具">
+    <a href="https://people.choulegal.com/tools.html">瀏覽六大平台完整工具目錄 <span aria-hidden="true">→</span></a>
+  </nav>
 </main>
 
 <!-- Nav bar -->
@@ -717,10 +721,10 @@
       netPay
     } = state;
 
-    // --- Calculate expected base pay ---
-    const expectedBasePay = (actualDays >= expectedDays)
-      ? agreedSalary
-      : Math.round(agreedSalary * (actualDays / expectedDays));
+    // 月薪制缺勤扣薪須依假別、契約與實際未提供勞務時數核對，
+    // 不採「月薪 × 工作天數比例」作通用合法公式。
+    const canCompareBasePay = actualDays >= expectedDays;
+    const expectedBasePay = canCompareBasePay ? agreedSalary : null;
 
     // --- Gross (from payslip) ---
     const slipGross = basePay + otPay + attendanceBonus + otherAdd;
@@ -771,7 +775,22 @@
     // --- Earn items ---
     const earnContainer = document.getElementById('r_earnItems');
     earnContainer.innerHTML = '';
-    renderCheckItem('本薪', basePay, expectedBasePay, earnContainer);
+    if (canCompareBasePay) {
+      renderCheckItem('本薪', basePay, expectedBasePay, earnContainer);
+    } else {
+      const baseDiv = document.createElement('div');
+      baseDiv.className = 'check-item';
+      baseDiv.innerHTML = `
+        <div class="check-item-left">
+          <span class="check-item-icon" style="color:var(--muted)">—</span>
+          <span class="check-item-name">本薪</span>
+        </div>
+        <div class="check-item-vals">
+          <div class="check-item-actual">${fmt(basePay)}</div>
+          <div class="check-item-expected" style="font-size:11px;color:var(--muted);">有缺勤：須核對假別、契約及實際時數，不以工作日比例自動判定</div>
+        </div>`;
+      earnContainer.appendChild(baseDiv);
+    }
     if (otPay > 0) {
       // OT pay — just show as-is since we don't have hours info
       const otDiv = document.createElement('div');
@@ -833,16 +852,17 @@
     // Health ins may include dependents, so check if it's a multiple
     const healthRatio = healthIns / expectedHealthIns;
     const isHealthMultiple = healthIns > 0 && expectedHealthIns > 0 && Math.abs(healthRatio - Math.round(healthRatio)) < 0.05;
-    const healthDependents = isHealthMultiple ? Math.round(healthRatio) : 0;
+    const healthCoveredPeople = isHealthMultiple ? Math.round(healthRatio) : 0;
 
-    if (isHealthMultiple && healthDependents >= 1) {
+    if (isHealthMultiple && healthCoveredPeople >= 1 && healthCoveredPeople <= 4) {
       const hDiv = document.createElement('div');
       hDiv.className = 'check-item';
-      const hIcon = '✓';
-      const depNote = healthDependents > 1 ? `（含 ${healthDependents - 1} 名眷屬）` : '（本人）';
+      const depNote = healthCoveredPeople > 1
+        ? `接近本人單位額 × ${healthCoveredPeople}；請核對是否含 ${healthCoveredPeople - 1} 名眷屬`
+        : '接近本人單位額；仍須核對投保資料';
       hDiv.innerHTML = `
         <div class="check-item-left">
-          <span class="check-item-icon" style="color:var(--accent)">${hIcon}</span>
+          <span class="check-item-icon" style="color:var(--muted)">—</span>
           <span class="check-item-name">健保自付額</span>
         </div>
         <div class="check-item-vals">
@@ -908,11 +928,11 @@
     if (laborIns === 0) {
       laborStatusEl.innerHTML = '<span class="status-warn">⚠ 未扣款</span>';
     } else if (laborDiff < 2) {
-      laborStatusEl.innerHTML = '<span class="status-pass">✓ 正常</span>';
+      laborStatusEl.innerHTML = '<span class="status-pass">金額接近一般受僱全月表</span>';
     } else if (laborIns < expectedLaborIns) {
-      laborStatusEl.innerHTML = '<span class="status-fail">⚠ 低於應扣（可能高薪低報）</span>';
+      laborStatusEl.innerHTML = '<span class="status-warn">⚠ 低於一般全月試算；請核對投保類別、級距與加退保日</span>';
     } else {
-      laborStatusEl.innerHTML = '<span class="status-warn">⚠ 高於應扣（請確認級距）</span>';
+      laborStatusEl.innerHTML = '<span class="status-warn">⚠ 高於一般全月試算；請核對投保類別、級距與加退保日</span>';
     }
 
     // --- Health insurance bracket card ---
@@ -923,13 +943,13 @@
     const healthStatusEl = document.getElementById('r_healthStatus');
     if (healthIns === 0) {
       healthStatusEl.innerHTML = '<span class="status-warn">⚠ 未扣款</span>';
-    } else if (isHealthMultiple && healthDependents >= 1) {
-      const depText = healthDependents > 1
-        ? `✓ 正常（本人＋${healthDependents - 1} 眷屬）`
-        : '✓ 正常（本人）';
-      healthStatusEl.innerHTML = `<span class="status-pass">${depText}</span>`;
+    } else if (isHealthMultiple && healthCoveredPeople >= 1 && healthCoveredPeople <= 4) {
+      const depText = healthCoveredPeople > 1
+        ? `接近本人單位額 × ${healthCoveredPeople}；請核對眷口`
+        : '接近本人單位額；請核對投保資料';
+      healthStatusEl.innerHTML = `<span class="status-warn">${depText}</span>`;
     } else if (healthIns < expectedHealthIns * 0.9) {
-      healthStatusEl.innerHTML = '<span class="status-fail">⚠ 低於應扣（可能高薪低報）</span>';
+      healthStatusEl.innerHTML = '<span class="status-warn">⚠ 低於本人試算額；請核對投保金額與加退保資料</span>';
     } else {
       healthStatusEl.innerHTML = '<span class="status-warn">⚠ 請確認眷屬人數與級距</span>';
     }

@@ -11,13 +11,13 @@
 <meta property="og:url" content="https://labor.choulegal.com/wage-analysis.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="薪資認定分析器｜LaborPro">
-<meta name="twitter:description" content="依勞基法第2條第3款「經常性給與」認定薪資項目，自動計算薪資總額、時薪、日薪，標示爭議項目，免費使用。">
-<meta name="description" content="依勞基法第2條第3款「經常性給與」認定薪資項目，自動計算薪資總額、時薪、日薪，標示爭議項目，免費使用。">
+<meta name="twitter:description" content="依實際給付原因、制度與紀錄整理可能屬工資的項目；名稱不自動決定法律性質。">
+<meta name="description" content="依實際給付原因、制度與紀錄整理可能屬工資的項目；名稱不自動決定法律性質。">
 <meta name="keywords" content="薪資認定,經常性給與,勞基法第2條,薪資結構分析,薪資計算,時薪計算,日薪計算,台灣勞基法">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://labor.choulegal.com/wage-analysis.html">
 <meta property="og:title" content="薪資認定分析器｜LaborPro">
-<meta property="og:description" content="依勞基法第2條第3款認定薪資項目，自動計算薪資總額、時薪、日薪。">
+<meta property="og:description" content="依使用者核對的給付性質整理工資項目，不依名稱自動下法律結論。">
 <meta property="og:type" content="website">
 <meta name="author" content="LaborPro">
 <meta property="og:site_name" content="LaborPro">
@@ -35,7 +35,7 @@
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "薪資認定分析器",
-  "description": "依勞基法第2條第3款「經常性給與」認定各薪資項目是否屬於薪資，計算薪資總額、時薪、日薪。",
+  "description": "依使用者核對的給付原因、制度與紀錄，整理暫列入或暫不列入工資的項目；名稱本身不決定法律性質。",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "All",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" }
@@ -55,15 +55,13 @@
 {
   "@context": "https://schema.org",
   "@type": "HowTo",
-  "name": "如何依勞基法第 2 條第 3 款認定工資與計算平均工資",
-  "description": "依勞動基準法§2 III「工資定義」與§2 IV「平均工資」，逐項判斷各給付項目是否屬於工資（經常性給與），並依施行細則§10 排除 13 項非工資項目，計算平均工資、時薪、日薪。",
+  "name": "如何整理可能屬於工資的給付項目",
+  "description": "逐項記錄給付名稱與金額，再由使用者依實際給付原因、條件、制度與紀錄暫時分類；工具不依名稱自動判定法律性質，也不計算平均工資。",
   "step": [
-    {"@type": "HowToStep", "position": 1, "name": "列出全部給付項目", "text": "把僱主每月給付的所有項目列出來：本薪、伙食津貼、交通津貼、全勤獎金、績效獎金、職務加給、技術加給、輪班津貼、夜班津貼、加班費、值班費、年終獎金、三節獎金、不休假獎金、紅利、退職金、差旅費等。"},
-    {"@type": "HowToStep", "position": 2, "name": "套用§2 III 工資定義", "text": "勞基法§2 III：「勞工因工作而獲得之報酬；包括工資、薪金及按計時、計日、計月、計件以現金或實物等方式給付之獎金、津貼及其他任何名義之經常性給與均屬之。」核心兩要件：(1) 勞務對價性（因工作而獲得）；(2) 經常性給與。每月固定給付者通常符合，恩惠性、一次性、非勞務對價之給付則不算。"},
-    {"@type": "HowToStep", "position": 3, "name": "排除施行細則§10 之 13 項非工資", "text": "勞基法施行細則§10 列舉 13 項非工資項目：(1) 紅利；(2) 獎金（年終獎金、節金、特別獎金、三節獎金、不休假獎金、慰勞獎金、其他非經常性獎金）；(3) 春節、端午節、中秋節給與之節金；(4) 醫療補助費、勞工及其子女教育補助費；(5) 勞工直接受自顧客之服務費；(6) 婚喪喜慶由雇主致送之賀禮、慰問金或奠儀；(7) 職災補償費；(8) 勞工保險及雇主以勞工為被保險人之商業保險費；(9) 差旅費、差旅津貼及交際費；(10) 工作服、作業用品及其代金；(11) 第 3 條規定之撫卹金；(12) 退職金；(13) 其他經中央主管機關會同中央目的事業主管機關指定者。"},
-    {"@type": "HowToStep", "position": 4, "name": "計算平均工資（§2 IV）", "text": "依勞基法§2 IV：「平均工資謂計算事由發生之當日前六個月內所得工資總額除以該期間之總日數所得之金額。工作未滿六個月者，謂工作期間所得工資總額除以工作期間之總日數所得之金額。」但書扣除：依§2 IV 但書，請假未領（第 50 條第 2 項）、職災醫療（第 59 條第 2 款）、雇主代扣健康檢查費等期間之工資及日數，於計算平均工資時應予扣除。"},
-    {"@type": "HowToStep", "position": 5, "name": "推算時薪與日薪", "text": "依勞基法§30 每日 8 小時、每週 40 小時。月薪換時薪：(月薪 × 12) ÷ (52 週 × 40 小時) ＝ 月薪 ÷ 173.33 小時；簡便公式 = 月薪 ÷ 30 ÷ 8（用於日薪推算與加班費基礎）。日薪 = 月薪 ÷ 30。基本工資（114 年）月薪 28,590、時薪 190。"},
-    {"@type": "HowToStep", "position": 6, "name": "套用平均工資於資遣費／退休金／職災補償", "text": "平均工資為資遣費（勞基法§17、勞退條例§12）、退休金舊制（§55 II）、職災補償（§59）、預告期間工資（§16）之計算基礎。一律以「事由發生前 6 個月」總工資除以總日數計算。實務上若雇主給予基本薪以外大量「績效獎金」「業績獎金」等，是否屬經常性給與是常見爭點，需個案認定。"}
+    {"@type": "HowToStep", "position": 1, "name": "逐項列出給付", "text": "依薪資單、契約、工作規則與銀行入帳紀錄，逐項輸入名稱及金額。"},
+    {"@type": "HowToStep", "position": 2, "name": "核對給付事實", "text": "確認每一項給付的原因、條件、計算方式、發放頻率及是否為工作報酬；相同名稱可能有不同法律性質。"},
+    {"@type": "HowToStep", "position": 3, "name": "由使用者暫時分類", "text": "依目前掌握的資料，勾選暫列為工資或暫不列為工資。這是資料整理，不是主管機關或法院認定。"},
+    {"@type": "HowToStep", "position": 4, "name": "保留待查項目", "text": "資料不足或有爭議時，不要只靠名稱下結論；保留原始紀錄並向主管機關或專業人士確認。"}
   ]
 }
 </script>
@@ -72,13 +70,10 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type": "Question", "name": "工資的法律定義是什麼？哪些算工資、哪些不算？", "acceptedAnswer": {"@type": "Answer", "text": "依勞動基準法§2 III：「勞工因工作而獲得之報酬；包括工資、薪金及按計時、計日、計月、計件以現金或實物等方式給付之獎金、津貼及其他任何名義之經常性給與均屬之。」核心兩要件：(1) 勞務對價性（因工作而獲得）；(2) 經常性給與。本薪、伙食津貼、全勤獎金、職務加給、技術加給、輪班津貼、值班費、加班費屬工資；年終獎金、三節獎金、紅利、不休假獎金、差旅費、教育補助、婚喪賀儀則依施行細則§10 屬非經常性給與，不算工資。判斷實務見解（最高法院 85 年度台上字第 600 號）強調「制度上經常性」即可，不必每月一定給。"}},
-    {"@type": "Question", "name": "年終獎金、三節獎金為什麼不算工資？", "acceptedAnswer": {"@type": "Answer", "text": "因施行細則§10 明文排除。勞動基準法施行細則§10 列舉 13 項非屬工資項目：紅利；獎金（年終獎金、節金、特別獎金、三節獎金、不休假獎金、慰勞獎金等）；春節、端午、中秋節金；醫療及教育補助費；勞工直接受自顧客之服務費；婚喪賀儀、慰問金、奠儀；職災補償費；保險費；差旅費及交際費；工作服及作業用品代金；撫卹金；退職金；其他經中央主管機關指定者。設計理由：這些項目屬「恩惠性給與」「一次性給付」「非勞務對價」，非為勞工付出勞務之直接報酬。重要影響：不計入平均工資（§2 IV），故不影響資遣費、退休金、職災補償之計算基礎。"}},
-    {"@type": "Question", "name": "績效獎金算工資嗎？業績獎金呢？", "acceptedAnswer": {"@type": "Answer", "text": "視情況。實務上以「是否具備經常性、勞務對價性、可預期性」為核心判準。最高法院 100 年度台上字第 801 號判決：績效獎金如為制度上經常性給與，且依公式可預期計算，仍屬工資。實務區分：(1) 每月按業績或績效公式計算發給、員工可預期者，多認屬工資（如業務員之業績獎金、計件獎金、生產獎金）；(2) 雇主裁量、年度結算才發給之獎金，認屬非經常性恩惠給與，不算工資（如年終分紅、特別績效獎金）。爭議發生在資遣費、退休金、職災補償計算時，建議保留薪資結構表、計算公式、發放紀錄做為佐證。"}},
-    {"@type": "Question", "name": "平均工資怎麼算？範圍多長？", "acceptedAnswer": {"@type": "Answer", "text": "依勞基法§2 IV：「平均工資謂計算事由發生之當日前六個月內所得工資總額除以該期間之總日數所得之金額。工作未滿六個月者，謂工作期間所得工資總額除以工作期間之總日數所得之金額。」要點：(1) 期間為事由發生前 6 個月（不是 6 個月平均工資 ÷ 6 個月）；(2) 分母為總日數（含週六日例假），實務以日曆天計算；(3) 如月平均工資較高者（將計算所得日平均工資乘以 30）採之（§2 IV 但書精神）；(4) §2 IV 但書扣除：請普通病假（§43）、職災醫療期間（§59 II）等不工作期間之日數及工資。重要：平均工資為資遣費、退休金、職災補償、預告期間工資之共同基礎，是核心數字。"}},
-    {"@type": "Question", "name": "雇主可以扣我工資嗎？什麼情況不行？", "acceptedAnswer": {"@type": "Answer", "text": "原則不可，例外須有法律依據或勞工書面同意。依勞基法§22 II：「工資應全額直接給付勞工。但法令另有規定或勞雇雙方另有約定者，不在此限。」§26：「雇主不得預扣勞工工資作為違約金或賠償費用。」可扣的法定項目：(1) 勞健保費自付額（健保法§21、勞保條例§15）；(2) 勞退提撥之自願提繳部分；(3) 所得稅扣繳；(4) 法院扣押命令、強制執行命令。雇主擅自扣抵借支、損害賠償、違約金者，違反§22、§26 依§79 處 2–100 萬罰鍰。違法扣抵者，勞工得依§14 I-5「雇主不依勞動契約給付工作報酬」終止契約並請求資遣費。"}},
-    {"@type": "Question", "name": "時薪、日薪怎麼從月薪推算？基本工資是多少？", "acceptedAnswer": {"@type": "Answer", "text": "計算公式：(1) 月薪換時薪：(月薪 × 12) ÷ (52 週 × 40 小時) ＝ 月薪 ÷ 173.33 小時；簡便算法 = 月薪 ÷ 240（以每月 30 日 × 8 小時計）；實務多採前者。(2) 日薪 = 月薪 ÷ 30（不分平日休假，依勞基法§39 例假與休息日仍算工資日）；(3) 加班費基數採時薪。基本工資依勞動部公告（114 年 1/1 起）：月薪 28,590、時薪 190 元。低於此即違反勞基法§21 I「工資由勞雇雙方議定之，但不得低於基本工資」，依§79 I-1 處 2–100 萬罰鍰。基本工資每年由勞動部基本工資審議委員會決議（§21 II），公告後施行。"}},
-    {"@type": "Question", "name": "薪資扣繳憑單跟實領工資不一致該怎麼辦？", "acceptedAnswer": {"@type": "Answer", "text": "先確認差異原因，再決定救濟管道。常見差異：(1) 應稅工資（含全部給與）vs 應計平均工資（剔除§10 非工資）→ 屬正常制度設計；(2) 雇主短報投保薪資（勞保、健保、勞退）→ 違反勞保條例§14、§14-1，得向勞保局檢舉；(3) 雇主未足額給付工資（少算加班費、少算特休未休工資）→ 違反勞基法§22、§24、§38，得向勞工局申訴或申請勞檢；(4) 雇主以「業務獎金」「車馬費」等名目規避保費或加班費基數 → 實質上仍屬工資，得依§14 I-5 終止契約並請求資遣費。請保留每月薪資明細、扣繳憑單、銀行入帳紀錄做為佐證。"}}
+    {"@type": "Question", "name": "項目名稱可以直接決定是否屬於工資嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不可以。應核對給付原因、條件、計算方式、制度及實際發放紀錄；相同名稱可能因個案事實不同而有不同法律性質。"}},
+    {"@type": "Question", "name": "勞動基準法施行細則第 10 條可以只看名稱直接排除嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不宜只看名稱。仍應比對實際給付是否符合條文所列項目的性質與要件，並保留契約、工作規則、計算公式及發放紀錄。"}},
+    {"@type": "Question", "name": "本工具會計算平均工資或加班費基礎嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不會。本工具只加總使用者暫列為工資的當期項目；平均工資涉及法定計算期間、應計與排除期間及實際工資資料，須使用專用工具或另行核對。"}},
+    {"@type": "Question", "name": "資料不足時應如何分類？", "acceptedAnswer": {"@type": "Answer", "text": "不要只靠名稱推定。可先暫不下結論，保留原始文件，並向地方勞工行政主管機關或專業人士確認。"}}
   ]
 }
 </script>
@@ -178,7 +173,7 @@
 
 <header>
   <a href="index.html" style="text-decoration:none;color:inherit">
-    <div class="parent-brand"><img class="cl-icon" src="choulegal-icon.svg" alt="周全法律科技">周全 <span>ChouLegal</span></div>
+    <div class="parent-brand"><img class="cl-icon" src="choulegal-icon.svg" alt="台灣數位法治與AI教育推廣協會專案團隊（籌備中）">周全 <span>台灣數位法治與AI教育推廣協會專案團隊（籌備中）</span></div>
     <div class="logo">Labor<span>Pro</span></div>
   </a>
   <div style="display:flex;align-items:center;gap:8px">
@@ -197,7 +192,7 @@
     <div class="step-header">
       <div class="step-label">Step 1 of 3 &middot; 輸入薪資項目</div>
       <h1 class="step-title">薪資認定分析器</h1>
-      <p class="step-sub">依勞基法&sect;2第3款「經常性給與」判定各薪資項目是否屬於薪資，自動計算薪資總額、日薪及時薪。</p>
+      <p class="step-sub">逐項核對是否為勞務對價及制度上經常性給與，再由你暫列入或暫不列入；系統不依項目名稱自動判定。</p>
     </div>
 
     <div class="wizard">
@@ -209,7 +204,7 @@
     </div>
 
     <div class="warn-box">
-      &#9888; 薪資認定須依個案判斷，本工具依一般實務通說提供初步分析，建議諮詢勞動局或專業律師。
+      &#9888; 本工具只整理你輸入的資料，不依項目名稱自動認定工資。資料不足時請不要勾選確定結論，並保留契約、工作規則、計算公式與發放紀錄另行查核。
     </div>
   </div>
 
@@ -218,7 +213,7 @@
     <div class="step-header">
       <div class="step-label">Step 2 of 3 &middot; 薪資判定</div>
       <h2 class="step-title">各項認定結果</h2>
-      <p class="step-sub">依勞基法&sect;2第3款及施行細則&sect;10，判定各薪資項目是否為「薪資」。</p>
+      <p class="step-sub">以下重現你的暫時分類並提示常見核對重點，不代表法院或主管機關已認定。</p>
     </div>
 
     <div class="wizard" id="analysisCard">
@@ -235,48 +230,36 @@
   <!-- Step 3: 計算結果 -->
   <div class="step" id="step3">
     <div class="step-header">
-      <div class="step-label">Step 3 of 3 &middot; 計算結果</div>
-      <h2 class="step-title">薪資總額試算</h2>
-      <p class="step-sub">依認定結果計算薪資總額及衍生數值。</p>
+      <div class="step-label">Step 3 of 3 &middot; 分類合計</div>
+      <h2 class="step-title">使用者分類整理</h2>
+      <p class="step-sub">只加總你暫列為工資的項目；本頁不計算平均工資、平日每小時工資額或加班費基礎。</p>
     </div>
 
     <div class="result-hero">
-      <div class="result-hero-label">經認定之薪資總額（月）</div>
+      <div class="result-hero-label">使用者暫列為工資的當期合計</div>
       <div class="result-hero-amount" id="r_wageTotal">--</div>
-      <div class="result-hero-sub" id="r_wageSub">依勞基法&sect;2&sect;III 經常性給與</div>
-    </div>
-
-    <div class="result-card">
-      <div class="result-card-title">衍生計算</div>
-      <div class="result-row">
-        <span class="result-row-label">日薪（&divide;30）</span>
-        <span class="result-row-val highlight" id="r_daily">--</span>
-      </div>
-      <div class="result-row">
-        <span class="result-row-label">時薪（&divide;30&divide;8）</span>
-        <span class="result-row-val highlight" id="r_hourly">--</span>
-      </div>
+      <div class="result-hero-sub" id="r_wageSub">資料整理結果，不是主管機關或法院認定</div>
     </div>
 
     <div class="result-card" id="r_wageItems">
-      <div class="result-card-title">薪資項目</div>
+      <div class="result-card-title">使用者暫列為工資</div>
       <div id="r_wageList"></div>
     </div>
 
     <div class="result-card" id="r_nonWageItems" style="display:none;">
-      <div class="result-card-title">非薪資項目</div>
+      <div class="result-card-title">使用者暫不列為工資</div>
       <div id="r_nonWageList"></div>
     </div>
 
     <div class="notice-card" id="r_warnCard" style="display:none;">
-      <div class="notice-card-title">爭議項目（建議諮詢專業意見）</div>
+      <div class="notice-card-title">資料邊界提醒</div>
       <div id="r_warnList"></div>
     </div>
 
     <div class="law-note">
       <strong>法律依據</strong><br>
-      &middot; <strong>勞基法&sect;2第3款</strong>：薪資謂勞工因工作而獲得之報酬，包括薪資、薪金及按計時、計日、計月、計件以現金或實物等方式給付之獎金、津貼及其他任何名義之經常性給與均屬之。<br>
-      &middot; <strong>勞基法施行細則&sect;10</strong>：非經常性給與之例示，如年終獎金、差旅費等。
+      &middot; <strong>勞動基準法&sect;2第3款</strong>：工資是勞工因工作而獲得的報酬；是否符合，須依實際給付事實判斷。<br>
+      &middot; <strong>勞動基準法施行細則&sect;10</strong>：列出不列入工資的給與；適用時仍須核對實際性質與要件，不能只看項目名稱。
     </div>
   </div>
 
@@ -285,11 +268,10 @@
     <div style="font-family:'Noto Serif TC',serif;font-size:11px;color:var(--muted);letter-spacing:0.16em;text-transform:uppercase;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border)">使用步驟</div>
     <ol style="padding-left:20px;color:var(--ink);font-size:13px;line-height:1.9">
       <li><strong>列出全部給付項目：</strong>本薪、各類津貼、獎金、紅利、節金、補助等逐項列出。</li>
-      <li><strong>套用§2 III 工資定義：</strong>判斷是否具勞務對價性 + 經常性給與兩要件。</li>
-      <li><strong>排除施行細則§10 之 13 項：</strong>紅利、獎金、節金、教育補助、差旅費、職災補償等不算工資。</li>
-      <li><strong>計算平均工資（§2 IV）：</strong>事由發生前 6 個月工資總額 ÷ 總日數；§2 IV 但書扣除請假、職災醫療期間。</li>
-      <li><strong>推算時薪日薪：</strong>月薪 ÷ 173.33 = 時薪；月薪 ÷ 30 = 日薪。基本工資 28,590／時薪 190（114 年）。</li>
-      <li><strong>用於資遣費／退休金／職災補償基礎：</strong>平均工資為勞基法§17、§55、§59、§16 之共同基礎。</li>
+      <li><strong>核對給付事實：</strong>逐項確認給付原因、條件、計算方式、制度及發放紀錄。</li>
+      <li><strong>由使用者暫時分類：</strong>依目前資料勾選暫列為工資或暫不列為工資；名稱本身不會觸發自動分類。</li>
+      <li><strong>檢視分類合計：</strong>本頁只加總使用者的暫時分類，不計算平均工資、平日每小時工資額或加班費基礎。</li>
+      <li><strong>保留待查項目：</strong>資料不足或有爭議時，保留原始文件並另向主管機關或專業人士確認。</li>
     </ol>
   </section>
 
@@ -298,34 +280,38 @@
     <div style="font-family:'Noto Serif TC',serif;font-size:11px;color:var(--muted);letter-spacing:0.16em;text-transform:uppercase;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border)">常見問題</div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
       <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">工資的法律定義是什麼？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">依勞基法§2 III「勞工因工作而獲得之報酬」+「經常性給與」兩要件。本薪、伙食津貼、全勤獎金、職務加給屬工資；年終、三節、紅利、不休假獎金、差旅費依施行細則§10 不算。</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">依勞基法§2第3款，須核對是否為勞工因工作獲得的報酬及制度上經常性給與。相同名稱可能因給付目的、條件、計算方式及實際運作不同而有不同結論；請以契約、工作規則、發放公式及歷次紀錄判斷。</div>
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
-      <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">年終、三節獎金為什麼不算工資？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">施行細則§10 明文排除，視為「恩惠性給與」「非勞務對價」，故不計入平均工資（§2 IV），不影響資遣費、退休金、職災補償計算基礎。</div>
+      <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">可以只看項目名稱判斷嗎？</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">不可以。即使名稱出現在施行細則§10，仍應核對實際給付是否符合該項目的性質與要件；相同名稱可能因制度與事實不同而有不同結論。</div>
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
-      <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">績效獎金、業績獎金算工資嗎？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">視情況。最高法院 100 年度台上字第 801 號採「制度上經常性 + 可預期性」標準。每月按公式發給之業績獎金多認屬工資；雇主裁量年度結算才發者多認非工資。爭議常發生於離職結算。</div>
+      <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">獎金、津貼應核對哪些資料？</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">建議核對契約、工作規則、計算公式、給付條件、歷次薪資明細與銀行入帳紀錄。資料不足時，本工具不替使用者下結論。</div>
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
-      <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">平均工資怎麼算？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">依§2 IV：事由發生前 6 個月工資總額 ÷ 總日數（含例假）。§2 IV 但書扣除請普通病假、職災醫療期間之日數及工資。為資遣費、退休金、職災補償、預告工資之共同基礎。</div>
+      <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">本工具會計算平均工資嗎？</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">不會。本頁只整理當期給付與使用者的暫時分類。平均工資另涉及法定計算期間、應計與排除期間及實際工資資料，請使用專用工具另行核對。</div>
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
-      <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">雇主可以扣我工資嗎？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">原則不可。§22 II 工資應全額直接給付；§26 不得預扣作為違約金或賠償。可扣項目：勞健保自付額、所得稅扣繳、法院扣押命令。違法扣抵依§79 處 2–100 萬罰鍰，且勞工得依§14 I-5 終止契約並請求資遣費。</div>
+      <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">分類結果代表法律認定嗎？</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">不代表。結果只重現使用者的暫時分類，未檢查完整契約、工作規則、給付紀錄或個案爭議，也不是主管機關或法院認定。</div>
     </div>
     <div style="padding:14px 0;border-bottom:1px solid var(--soft)">
-      <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">時薪日薪怎麼從月薪推算？基本工資多少？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">月薪 ÷ 173.33 = 時薪；月薪 ÷ 30 = 日薪。114 年基本工資月薪 28,590、時薪 190。低於基本工資違反§21 I，依§79 I-1 處 2–100 萬罰鍰。</div>
+      <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">為什麼不自動推算時薪或日薪？</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">平日每小時工資額、日薪與平均工資的用途及計算基礎不同，不能用單一固定除數涵蓋所有情境，因此本頁不輸出這些數字。</div>
     </div>
     <div style="padding:14px 0">
-      <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">扣繳憑單跟實領工資不一致怎麼辦？</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.8">先確認差異原因：應稅 vs 平均工資範圍（正常）／雇主短報投保薪資（檢舉勞保局）／少算加班費或特休未休（申訴勞工局或申請勞檢）／用「車馬費」名目規避保費（得依§14 I-5 終止契約）。保留薪資明細、扣繳憑單、入帳紀錄做佐證。</div>
+      <div style="font-family:'Noto Serif TC',serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px">資料不足時該怎麼辦？</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.8">先保留薪資明細、契約、工作規則、計算公式與入帳紀錄，不要只靠名稱推定；可向地方勞工行政主管機關或專業人士確認。</div>
     </div>
   </section>
 
+
+  <nav class="complete-catalog-nav" aria-label="更多法律工具">
+    <a href="https://people.choulegal.com/tools.html">瀏覽六大平台完整工具目錄 <span aria-hidden="true">→</span></a>
+  </nav>
 </main>
 
 <div class="nav-bar" id="navBar">
@@ -340,18 +326,18 @@
 <script src="js/_generated/core-labor.bundle.js"></script>
 <script src="js/calc-utils.js"></script>
 <script>
-/* === 薪資項目定義 === */
+/* === 給付項目名稱；名稱本身不帶法律分類 === */
 const ITEMS = [
-  { name: '底薪',     isWage: true,  note: '勞務對價，屬薪資' },
-  { name: '全勤獎金', isWage: 'warn', note: '實務多認定為薪資（最高法院判決），但具爭議' },
-  { name: '伙食津貼', isWage: true,  note: '固定按月發放，屬薪資（每月2,400元以下免稅但仍為薪資）' },
-  { name: '交通補助', isWage: 'depends', note: '固定按月發放→薪資；實報實銷→非薪資', defaultWage: true },
-  { name: '職務加給', isWage: true,  note: '因職務而固定支領，屬薪資' },
-  { name: '績效獎金', isWage: 'warn', note: '按月或按季固定發→可能是薪資；不固定→非薪資' },
-  { name: '年終獎金', isWage: false, note: '恩惠性給與，通常非薪資（施行細則§10）' },
-  { name: '加班費',   isWage: 'special', note: '非經常性薪資，但依法另計（§24）' },
-  { name: '差旅費',   isWage: false, note: '實支實付，非薪資（施行細則§10）' },
-  { name: '其他',     isWage: 'depends', note: '依是否為「經常性給與」個案判斷', defaultWage: false }
+  { name: '底薪' },
+  { name: '全勤獎金' },
+  { name: '伙食津貼' },
+  { name: '交通補助' },
+  { name: '職務加給' },
+  { name: '績效獎金' },
+  { name: '年終獎金' },
+  { name: '加班費' },
+  { name: '差旅費' },
+  { name: '其他' }
 ];
 
 const itemOptions = ITEMS.map(i => i.name);
@@ -368,35 +354,28 @@ function addRow(preset, amount) {
   const sel = preset || '底薪';
   const amt = amount || '';
 
-  const itemDef = ITEMS.find(i => i.name === sel);
-  const checked = itemDef && (itemDef.isWage === true || itemDef.isWage === 'warn' || (itemDef.isWage === 'depends' && itemDef.defaultWage));
+  // 名稱不能決定法律性質；一律由使用者依實際給付原因與制度勾選。
+  const checked = false;
 
   div.innerHTML = `
     <div class="select-wrap" style="flex:1.2;min-width:0;">
-      <select id="sel_${id}" onchange="onItemChange(${id})" style="width:100%;">
+      <select id="sel_${id}" aria-label="薪資項目 ${id}" onchange="onItemChange(${id})" style="width:100%;">
         ${itemOptions.map(n => `<option value="${n}" ${n===sel?'selected':''}>${n}</option>`).join('')}
       </select>
     </div>
-    <input type="number" id="amt_${id}" placeholder="月金額" min="0" inputmode="numeric" value="${amt}" style="flex:1;min-width:0;">
-    <div class="cb-wrap">
+    <input type="number" id="amt_${id}" aria-label="薪資項目 ${id} 月金額" placeholder="月金額" min="0" inputmode="numeric" value="${amt}" style="flex:1;min-width:0;">
+    <label class="cb-wrap">
       <input type="checkbox" id="cb_${id}" ${checked?'checked':''}>
-      <span>經常性</span>
-    </div>
-    <button class="btn-remove" onclick="removeRow(${id})" title="刪除">&times;</button>
+      <span>依實際資料暫列為工資</span>
+    </label>
+    <button class="btn-remove" type="button" onclick="removeRow(${id})" title="刪除" aria-label="刪除薪資項目 ${id}">&times;</button>
   `;
   list.appendChild(div);
 }
 
 function onItemChange(id) {
-  const sel = document.getElementById('sel_' + id).value;
-  const cb = document.getElementById('cb_' + id);
-  const def = ITEMS.find(i => i.name === sel);
-  if (def) {
-    if (def.isWage === true) cb.checked = true;
-    else if (def.isWage === false || def.isWage === 'special') cb.checked = false;
-    else if (def.isWage === 'warn') cb.checked = true;
-    else if (def.isWage === 'depends') cb.checked = def.defaultWage;
-  }
+  // 切換項目名稱時不得自動改變分類；相同名稱可能具有不同給付目的與制度。
+  document.getElementById('cb_' + id).checked = false;
 }
 
 function removeRow(id) {
@@ -411,8 +390,7 @@ function getRows() {
     const name = document.getElementById('sel_' + id).value;
     const amount = parseFloat(document.getElementById('amt_' + id).value) || 0;
     const regular = document.getElementById('cb_' + id).checked;
-    const def = ITEMS.find(i => i.name === name);
-    rows.push({ name, amount, regular, def });
+    rows.push({ name, amount, regular });
   });
   return rows;
 }
@@ -475,15 +453,9 @@ let analyzedRows = [];
 
 function analyzeItems(rows) {
   analyzedRows = rows.map(r => {
-    let status, tag, reason;
-    const d = r.def;
-    if (!d) { status = r.regular ? 'yes' : 'no'; tag = r.regular ? '薪資' : '非薪資'; reason = '依經常性判定'; }
-    else if (d.isWage === true) { status = 'yes'; tag = '薪資'; reason = d.note; }
-    else if (d.isWage === false) { status = 'no'; tag = '非薪資'; reason = d.note; }
-    else if (d.isWage === 'special') { status = 'no'; tag = '另計'; reason = d.note; }
-    else if (d.isWage === 'warn') { status = 'warn'; tag = '爭議'; reason = d.note; }
-    else if (d.isWage === 'depends') { status = r.regular ? 'yes' : 'no'; tag = r.regular ? '薪資' : '非薪資'; reason = d.note; }
-    else { status = r.regular ? 'yes' : 'no'; tag = r.regular ? '薪資' : '非薪資'; reason = '依經常性判定'; }
+    const status = r.regular ? 'yes' : 'no';
+    const tag = r.regular ? '使用者暫列入' : '使用者暫不列入';
+    const reason = '這是使用者依目前資料所作的暫時分類；仍須核對給付原因、條件、制度、計算方式與原始紀錄，項目名稱本身不決定法律性質。';
     return { ...r, status, tag, reason };
   });
 
@@ -502,37 +474,26 @@ function analyzeItems(rows) {
     `;
   });
 
-  const warns = analyzedRows.filter(r => r.status === 'warn');
   const warnCard = document.getElementById('warnItemsCard');
-  if (warns.length > 0) {
-    warnCard.style.display = 'block';
-    document.getElementById('warnItemsText').textContent =
-      warns.map(w => w.name).join('、') + ' 為實務上常見爭議項目，建議保留發放紀錄以供舉證。本工具將爭議項目「暫列入」薪資總額計算。';
-  } else {
-    warnCard.style.display = 'none';
-  }
+  warnCard.style.display = 'block';
+  document.getElementById('warnItemsText').textContent =
+    '所有項目都只重現使用者的暫時分類。若給付原因、條件、制度或紀錄不完整，請勿把本頁合計當成法律認定。';
 }
 
 /* === Step 3: 計算 === */
 function calculateResult() {
-  const wageItems = analyzedRows.filter(r => r.status === 'yes' || r.status === 'warn');
+  const wageItems = analyzedRows.filter(r => r.status === 'yes');
   const nonWageItems = analyzedRows.filter(r => r.status === 'no');
 
   const wageTotal = wageItems.reduce((s, r) => s + r.amount, 0);
-  const daily = wageTotal / 30;
-  const hourly = wageTotal / 30 / 8;
-
   document.getElementById('r_wageTotal').textContent = fmt(wageTotal);
-  document.getElementById('r_daily').textContent = fmt(daily);
-  document.getElementById('r_hourly').textContent = fmt(hourly);
 
   // Wage items list
   const wl = document.getElementById('r_wageList');
   wl.innerHTML = '';
   wageItems.forEach(r => {
-    const tagCls = r.status === 'warn' ? 'warn' : 'yes';
     wl.innerHTML += `<div class="result-row">
-      <span class="result-row-label">${r.name} ${r.status==='warn'?'<span class="wage-tag warn">爭議</span>':''}</span>
+      <span class="result-row-label">${r.name}</span>
       <span class="result-row-val">${fmt(r.amount)}</span>
     </div>`;
   });
@@ -553,19 +514,11 @@ function calculateResult() {
     nwCard.style.display = 'none';
   }
 
-  // Warn card
-  const warns = analyzedRows.filter(r => r.status === 'warn');
+  // 所有分類皆保留資料不足提示，不將名稱自動升格為法律結論。
   const wc = document.getElementById('r_warnCard');
-  if (warns.length > 0) {
-    wc.style.display = 'block';
-    document.getElementById('r_warnList').innerHTML = warns.map(r =>
-      `<div style="padding:6px 0;font-size:12px;color:#7a5810;line-height:1.6;border-bottom:1px solid #e8d88a;">
-        <strong>${r.name}</strong>（${fmt(r.amount)}）— ${r.reason}
-      </div>`
-    ).join('');
-  } else {
-    wc.style.display = 'none';
-  }
+  wc.style.display = 'block';
+  document.getElementById('r_warnList').innerHTML =
+    '<div style="padding:6px 0;font-size:12px;color:#7a5810;line-height:1.6;">本頁只加總使用者暫列為工資的項目；不計算平均工資、平日每小時工資額或加班費基礎，也不代表主管機關或法院認定。</div>';
 }
 
 /* Init: 預設兩列 */

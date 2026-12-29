@@ -46,8 +46,8 @@
     "inLanguage": "zh-TW",
     "isAccessibleForFree": true,
     "provider": {
-      "@type": "Organization",
-      "name": "周全法律科技",
+      "@type": "NGO",
+      "name": "台灣數位法治與AI教育推廣協會專案團隊（籌備中）",
       "url": "https://choulegal.com/"
     }
   }
@@ -58,7 +58,7 @@
 
 <header>
   <a href="index.html" style="text-decoration:none;color:inherit">
-    <div class="parent-brand"><img class="cl-icon" src="choulegal-icon.svg" alt="周全法律科技">周全 <span>ChouLegal</span></div>
+    <div class="parent-brand"><img class="cl-icon" src="choulegal-icon.svg" alt="台灣數位法治與AI教育推廣協會專案團隊（籌備中）">周全 <span>台灣數位法治與AI教育推廣協會專案團隊（籌備中）</span></div>
     <div class="logo">Labor<span>Pro</span></div>
   </a>
   <div style="display:flex;align-items:center;gap:8px">
@@ -76,25 +76,25 @@
 
   <div class="doc-grid">
     <div class="doc-item">
-      <h3>催告給付資遣費</h3>
+      <h2>催告給付資遣費</h2>
       <p>被資遣（非自願離職）後，雇主未依法給付資遣費／預告期間工資。資遣費應於終止契約後 30 日內發給。</p>
       <span class="doc-law">勞基法 §17、勞退條例 §12、§16</span>
       <div id="m-severance"></div>
     </div>
     <div class="doc-item">
-      <h3>催告給付積欠工資／加班費</h3>
+      <h2>催告給付積欠工資／加班費</h2>
       <p>雇主積欠工資或未足額給付延長工時工資（加班費）。工資應全額直接給付。</p>
       <span class="doc-law">勞基法 §22 II、§24</span>
       <div id="m-wage"></div>
     </div>
     <div class="doc-item">
-      <h3>催告給付特別休假未休工資</h3>
+      <h2>催告給付特別休假未休工資</h2>
       <p>年度終結或契約終止時，未休畢之特別休假日數，雇主應發給工資。</p>
       <span class="doc-law">勞基法 §38</span>
       <div id="m-leave"></div>
     </div>
     <div class="doc-item">
-      <h3>請求職業災害補償</h3>
+      <h2>請求職業災害補償</h2>
       <p>因執行職務發生職業災害（傷害／疾病／失能），雇主應依法補償（醫療／原領工資／失能／死亡）。建議檢附診斷證明等事證。</p>
       <span class="doc-law">勞基法 §59</span>
       <div id="m-injury"></div>
@@ -102,8 +102,12 @@
   </div>
 
   <div class="selfhelp-note">
-    交涉不成可撥<strong>勞工諮詢專線 1955</strong>，或向勞工所在地<strong>勞工局／勞動局申請勞資爭議調解</strong>（免費）。工資、加班費、特休未休工資之請求權時效為 5 年，宜及早主張並保全出勤紀錄、薪資單等證據。<br>本範本為一般情形之文字協助，非法律意見；重大爭議建議洽執業律師。
+    交涉不成可撥<strong>勞工諮詢專線 1955</strong>，或向勞工所在地<strong>勞工局／勞動局申請勞資爭議調解</strong>（免費）。工資等定期給付請求常涉及民法第126條5年時效，但實際起算點、請求權基礎及是否有其他期間須逐項核對。<strong>下方「催告給付期限」只是寄件人要求對方回覆或給付的期限，不是法定時效或法定付款期限。</strong><br>本範本為一般情形之文字協助，非法律意見；重大爭議建議洽執業律師。
   </div>
+
+  <nav class="complete-catalog-nav" aria-label="更多法律工具">
+    <a href="https://people.choulegal.com/tools.html">瀏覽六大平台完整工具目錄 <span aria-hidden="true">→</span></a>
+  </nav>
 </main>
 
 <div class="disclaimer-bar"><strong>免責聲明</strong>：本平台之計算結果與範本僅供初步參考，不構成法律意見或法律諮詢服務。實際案件因個案事實、適用法規及法院見解不同，結果可能有所差異，建議諮詢具執照之律師或相關法律專業人員。</div>
@@ -140,7 +144,7 @@
     fields: who.concat([
       { id: 'wageAmount', label: '積欠工資（NT$，選填）', type: 'number', placeholder: '0' },
       { id: 'otAmount', label: '加班費（NT$，選填）', type: 'number', placeholder: '0' },
-      { id: 'deadlineDays', label: '催告給付期限（日）', type: 'number', placeholder: '15' },
+      { id: 'deadlineDays', label: '自行設定的回覆／給付期限（日）', type: 'number', placeholder: '15', hint: '這是寄件人設定的催告期限，不是法定時效。' },
     ]),
     build: function (v) {
       var items = [];
@@ -156,7 +160,7 @@
     subtitle: '催告雇主給付特別休假未休工資（§38 IV）。',
     fields: who.concat([
       { id: 'leaveAmount', label: '特休未休工資（NT$）', type: 'number', placeholder: '0', hint: '可先用「特休未休折現」工具算出後填入。' },
-      { id: 'deadlineDays', label: '催告給付期限（日）', type: 'number', placeholder: '15' },
+      { id: 'deadlineDays', label: '自行設定的回覆／給付期限（日）', type: 'number', placeholder: '15', hint: '這是寄件人設定的催告期限，不是法定時效。' },
     ]),
     build: function (v) {
       return window.LC_CORE.buildLaborLetter({ kind: 'annual-leave', workerName: v.workerName, employerName: v.employerName, items: [{ label: '特別休假未休工資', article: '勞動基準法§38', amount: v.leaveAmount }], deadlineDays: v.deadlineDays || 15 });
@@ -170,7 +174,7 @@
     fields: who.concat([
       { id: 'injuryDate', label: '職災發生日', placeholder: '例如：115年4月10日' },
       { id: 'injuryAmount', label: '職災補償金額（NT$）', type: 'number', placeholder: '0', hint: '可先用「職災補償試算」工具算出後填入。' },
-      { id: 'deadlineDays', label: '催告給付期限（日）', type: 'number', placeholder: '15' },
+      { id: 'deadlineDays', label: '自行設定的回覆／給付期限（日）', type: 'number', placeholder: '15', hint: '這是寄件人設定的催告期限，不是法定時效。' },
     ]),
     build: function (v) {
       return window.LC_CORE.buildLaborLetter({ kind: 'work-injury', workerName: v.workerName, employerName: v.employerName, injuryDate: v.injuryDate, items: [{ label: '職業災害補償', article: '勞動基準法§59', amount: v.injuryAmount }], deadlineDays: v.deadlineDays || 15 });

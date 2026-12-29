@@ -202,10 +202,10 @@ var LC_CORE = (() => {
     const raw = totalMonths / 12 * 0.5;
     return Math.min(raw, 6) * avgWage;
   }
-  function calcSeveranceOld(totalMonths, avgWage) {
-    if (!Number.isFinite(totalMonths) || totalMonths < 0) throw new TypeError("totalMonths \u5FC5\u9808\u70BA\u975E\u8CA0\u6709\u9650\u6578");
+  function calcSeveranceOld(calendarServiceMonths, avgWage) {
+    if (!Number.isFinite(calendarServiceMonths) || calendarServiceMonths < 0) throw new TypeError("calendarServiceMonths \u5FC5\u9808\u70BA\u975E\u8CA0\u6709\u9650\u6578");
     if (!Number.isFinite(avgWage) || avgWage < 0) throw new TypeError("avgWage \u5FC5\u9808\u70BA\u975E\u8CA0\u6709\u9650\u6578");
-    const raw = totalMonths / 12;
+    const raw = Math.ceil(calendarServiceMonths) / 12;
     return raw * avgWage;
   }
   function calcNotice(calendarMonths, avgWage) {
@@ -776,7 +776,7 @@ ${itemLines}
     if (months < 60) return 14;
     if (months < 120) return 15;
     const fullYears = Math.floor(months / 12);
-    return Math.min(15 + (fullYears - 10), 30);
+    return Math.min(16 + (fullYears - 10), 30);
   }
   var LEAVE_PAY_RATE = Object.freeze({
     full: 1,
@@ -980,7 +980,13 @@ ${itemLines}
       const rdH = hours * 0.4;
       return calcOvertimeCost(monthlySalary, wdH, "weekday") + calcOvertimeCost(monthlySalary, rdH, "restday");
     }
-    return hours * hourly * 2;
+    if (type === "holiday") {
+      if (hours <= 0) return 0;
+      const additionalDayWage = hourly * 8;
+      const beyondEight = Math.max(hours - 8, 0);
+      return additionalDayWage + calcOvertimeCost(monthlySalary, beyondEight, "weekday");
+    }
+    throw new Error(`calcOvertimeCost: unsupported type ${String(type)}`);
   }
 
   // ../../packages/core-labor/src/overtime-traced.js
@@ -1063,21 +1069,23 @@ ${itemLines}
       return { result: total2, trace };
     }
     if (type === "holiday") {
-      addLaw(trace, { article: "\u52DE\u57FA\u6CD5\xA737\u3001\xA739", description: "\u570B\u5B9A\u5047\u65E5\u5DE5\u4F5C\u52A0\u767C\u4E00\u65E5\u5DE5\u8CC7\uFF08\u96D9\u500D\uFF09" });
+      addLaw(trace, { article: "\u52DE\u57FA\u6CD5\xA737\u3001\xA739", description: "\u6708\u85AA\u5236\u570B\u5B9A\u5047\u65E5 8 \u5C0F\u6642\u5167\u51FA\u52E4\uFF0C\u6708\u85AA\u5916\u53E6\u52A0\u767C\u4E00\u65E5\u5DE5\u8CC7" });
       addLaw(trace, { article: "\u52DE\u57FA\u6CD5\xA736\u3001\xA740", description: "\u4F8B\u5047\u65E5\u975E\u5929\u707D\u4E8B\u8B8A\u4E0D\u5F97\u4F7F\u52DE\u5DE5\u5DE5\u4F5C\uFF1B\u51FA\u52E4\u4EE5\u52A0\u500D\u5DE5\u8CC7\u8655\u7406" });
       const rh = resolveOvertimeRate(overrides, "holiday");
       addOverrideLaws(trace, [rh], ["\u570B\u5B9A/\u4F8B\u5047\u500D\u7387"]);
-      const total2 = hours * hourly * rh.value;
+      const withinEight = Math.min(Math.max(hours, 0), 8);
+      const beyondEight = Math.max(hours - 8, 0);
+      const total2 = rh.overridden ? hours * hourly * rh.value : calcOvertimeCost(monthlySalary, hours, "holiday");
       addStep(trace, {
         label: "\u570B\u5B9A/\u4F8B\u5047\u51FA\u52E4",
-        formula: `hours \xD7 hourly \xD7 ${rh.value}`,
-        inputs: { hours, hourly, rate: rh.value },
+        formula: `8 \u5C0F\u6642\u5167\u53E6\u52A0\u4E00\u65E5\u5DE5\u8CC7\uFF1B\u903E 8 \u5C0F\u6642\u53E6\u6309\u5EF6\u9577\u5DE5\u6642`,
+        inputs: { hours, hourly, rate: rh.value, withinEight, beyondEight },
         value: total2,
-        note: rh.overridden ? `\u8CB4\u55AE\u4F4D\u500D\u7387 ${rh.value}\uFF08\u6CD5\u898F ${LEGAL_FLOOR.overtime_rate_holiday}\uFF09` : "\u672C\u51FD\u5F0F\u4EE5\u96D9\u500D\u8A08\uFF08\xA737\u3001\xA739\uFF09"
+        note: rh.overridden ? `\u8CB4\u55AE\u4F4D\u500D\u7387 ${rh.value}\uFF08\u6CD5\u898F ${LEGAL_FLOOR.overtime_rate_holiday}\uFF09` : "\u6708\u85AA\u5DF2\u542B\u539F\u6709\u4E00\u65E5\u5DE5\u8CC7\uFF0C\u672C\u7D50\u679C\u53EA\u5217\u6708\u85AA\u5916\u61C9\u52A0\u767C\u90E8\u5206\uFF08\xA737\u3001\xA739\uFF09"
       });
       setSummary(
         trace,
-        `\u570B\u5B9A/\u4F8B\u5047\u51FA\u52E4 ${hours} \u5C0F\u6642 = ${Math.round(total2).toLocaleString()} \u5143\uFF08${rh.value}x\uFF09` + (rh.overridden ? " \xB7 \u5957\u7528\u5167\u90E8\u898F\u7BC4" : "")
+        `\u570B\u5B9A/\u4F8B\u5047\u51FA\u52E4 ${hours} \u5C0F\u6642\uFF1A\u6708\u85AA\u5916\u52A0\u767C ${Math.round(total2).toLocaleString()} \u5143` + (rh.overridden ? " \xB7 \u5957\u7528\u5167\u90E8\u898F\u7BC4" : "")
       );
       verify(total2, monthlySalary, hours, type, rh.overridden);
       return { result: total2, trace };
@@ -1377,8 +1385,8 @@ ${itemLines}
     nhiEmployee: 0.3,
     /** 勞退月提繳費率 6%（勞退條例§14） */
     pension: 0.06,
-    /** 健保平均眷屬口數（2024 衛福部公告） */
-    nhiAvgDependents: 0.58
+    /** 健保平均眷屬口數（自 2024/1/1 起為 0.56；115 年健保負擔金額表沿用） */
+    nhiAvgDependents: 0.56
   };
   function calcEmployerInsuranceCost(monthlySalary, dependents) {
     const bracket = getLaborInsuranceBracket(monthlySalary);
@@ -1890,16 +1898,17 @@ ${itemLines}
     const trace = createTrace();
     addLaw(trace, {
       article: "\u52DE\u57FA\u6CD5\xA717",
-      description: "\u820A\u5236\u6BCF\u6EFF 1 \u5E74\u767C 1 \u500B\u6708\u5E73\u5747\u85AA\u8CC7\uFF0C\u4E0D\u8DB3 1 \u5E74\u6309\u6BD4\u4F8B\uFF0C\u7121\u4E0A\u9650"
+      description: "\u820A\u5236\u6BCF\u6EFF1\u5E74\u767C1\u500B\u6708\u5E73\u5747\u5DE5\u8CC7\uFF1B\u5269\u9918\u6708\u6578\u6309\u6BD4\u4F8B\uFF0C\u672A\u6EFF1\u500B\u6708\u4EE51\u500B\u6708\u8A08\uFF0C\u7121\u4E0A\u9650"
     });
-    const years = totalMonths / 12;
+    const chargeableMonths = Math.ceil(totalMonths);
+    const years = chargeableMonths / 12;
     const result = years * avgWage;
     addStep(trace, {
       label: "\u670D\u52D9\u5E74\u8CC7\u63DB\u7B97",
-      formula: "totalMonths / 12",
-      inputs: { totalMonths },
+      formula: "ceil(calendarServiceMonths) / 12",
+      inputs: { calendarServiceMonths: totalMonths },
       value: years,
-      note: "\u820A\u5236\u4E0D\u8DB3 1 \u5E74\u6309\u6BD4\u4F8B\u8A08\u7B97"
+      note: "\u52DE\u52D5\u57FA\u6E96\u6CD5\u7B2C17\u689D\u7B2C2\u6B3E\uFF1A\u5269\u9918\u6708\u6578\u6216\u672A\u6EFF1\u5E74\u6309\u6BD4\u4F8B\uFF1B\u672A\u6EFF1\u500B\u6708\u4EE51\u500B\u6708\u8A08"
     });
     addStep(trace, {
       label: "\u57FA\u6578\u8A08\u7B97",
@@ -2770,6 +2779,8 @@ ${itemLines}
     const newDays = Math.max((newEnd.getTime() - newStart.getTime()) / DAY, 0);
     const oldYears = oldDays / 365;
     const newYears = newDays / 365;
+    const oldCalendar = calcMonths(oldStart, oldEnd);
+    const oldChargeableMonths = oldCalendar.years * 12 + oldCalendar.months + (oldCalendar.days > 0 ? 1 : 0);
     addStep(trace, {
       label: "\u5E74\u8CC7\u5207\u6BB5",
       formula: `\u820A\u5236 = [start, min(${PIVOT_LABEL}, end)]\uFF1B\u65B0\u5236 = [max(${PIVOT_LABEL}, start), end]`,
@@ -2780,14 +2791,14 @@ ${itemLines}
     let oldAmount = 0;
     let newAmount = 0;
     if (oldYears > 0) {
-      const r = calcSeveranceOldTraced(oldYears * 12, monthlyPay);
+      const r = calcSeveranceOldTraced(oldChargeableMonths, monthlyPay);
       oldAmount = r.result;
       addStep(trace, {
         label: "\u820A\u5236\u8CC7\u9063\u8CBB\uFF08\xA717\uFF09",
-        formula: "oldYears \xD7 1 \xD7 monthlyPay",
-        inputs: { oldYears, monthlyPay },
+        formula: "oldChargeableMonths / 12 \xD7 monthlyPay",
+        inputs: { oldChargeableMonths, monthlyPay },
         value: oldAmount,
-        note: "\u7121\u4E0A\u9650"
+        note: "\u5269\u9918\u6708\u6578\u6216\u672A\u6EFF\u4E00\u5E74\u6309\u6BD4\u4F8B\uFF1B\u672A\u6EFF\u4E00\u500B\u6708\u4EE5\u4E00\u500B\u6708\u8A08\uFF1B\u7121\u4E0A\u9650"
       });
     }
     if (newYears > 0) {
@@ -3753,7 +3764,13 @@ ${itemLines}
     return `${mult} \u500D`;
   }
   function calcOvertimePay(input) {
-    const { shiftKind, overtimeHours: overtimeHours2, hourlyWage, emergency = false } = input;
+    const {
+      shiftKind,
+      overtimeHours: overtimeHours2,
+      hourlyWage,
+      emergency = false,
+      monthlyPaid = false
+    } = input;
     if (!Number.isFinite(overtimeHours2) || overtimeHours2 < 0) {
       throw new Error("overtimeHours must be a non-negative finite number");
     }
@@ -3855,23 +3872,23 @@ ${itemLines}
         );
       }
     } else if (shiftKind === "statutory_holiday") {
-      segments.push({
-        label: `\u570B\u5B9A\u5047\u65E5\u51FA\u52E4 ${overtimeHours2} \u5C0F\u6642`,
-        hours: overtimeHours2,
-        rateText: rateLabel(2),
-        multiplier: 2,
-        amount: roundCents(overtimeHours2 * hourlyWage * 2),
-        statuteRef: "\u52DE\u57FA\u6CD5 \xA737\u3001\xA739\uFF08\u52A0\u500D\u767C\u7D66\uFF09",
+      addHolidaySegments({
+        segments,
+        label: "\u570B\u5B9A\u5047\u65E5",
+        overtimeHours: overtimeHours2,
+        hourlyWage,
+        monthlyPaid,
+        statuteRef: "\u52DE\u57FA\u6CD5 \xA737\u3001\xA739",
         lawMojUrl: LAW_MOJ3(39)
       });
     } else if (shiftKind === "mandatory_leave") {
-      segments.push({
-        label: `\u4F8B\u5047\u51FA\u52E4 ${overtimeHours2} \u5C0F\u6642`,
-        hours: overtimeHours2,
-        rateText: rateLabel(2),
-        multiplier: 2,
-        amount: roundCents(overtimeHours2 * hourlyWage * 2),
-        statuteRef: "\u52DE\u57FA\u6CD5 \xA740\uFF08\u4F8B\u5047\u5929\u707D\u4E8B\u8B8A\u4F8B\u5916\u52A0\u500D\uFF09",
+      addHolidaySegments({
+        segments,
+        label: "\u4F8B\u5047",
+        overtimeHours: overtimeHours2,
+        hourlyWage,
+        monthlyPaid,
+        statuteRef: "\u52DE\u57FA\u6CD5 \xA740",
         lawMojUrl: LAW_MOJ3(40)
       });
       warnings.push(
@@ -3884,7 +3901,7 @@ ${itemLines}
       segments.reduce((acc, seg) => acc + seg.amount, 0)
     );
     const formula = segments.map(
-      (s) => `${s.label}\uFF1A${roundCents(s.hours)}hr \xD7 NTD${hourlyWage} \xD7 ${s.rateText} = NTD${s.amount}\uFF08${s.statuteRef}\uFF09`
+      (s) => s.formulaText || `${s.label}\uFF1A${roundCents(s.hours)}hr \xD7 NTD${hourlyWage} \xD7 ${s.rateText} = NTD${s.amount}\uFF08${s.statuteRef}\uFF09`
     ).join("\n");
     return {
       shiftKind,
@@ -3894,6 +3911,64 @@ ${itemLines}
       warnings,
       formula
     };
+  }
+  function addHolidaySegments({
+    segments,
+    label,
+    overtimeHours: overtimeHours2,
+    hourlyWage,
+    monthlyPaid,
+    statuteRef,
+    lawMojUrl
+  }) {
+    if (!monthlyPaid) {
+      segments.push({
+        label: `${label}\u51FA\u52E4 ${overtimeHours2} \u5C0F\u6642`,
+        hours: overtimeHours2,
+        rateText: rateLabel(2),
+        multiplier: 2,
+        amount: roundCents(overtimeHours2 * hourlyWage * 2),
+        statuteRef,
+        lawMojUrl
+      });
+      return;
+    }
+    const withinEight = Math.min(overtimeHours2, 8);
+    segments.push({
+      label: `${label}\u51FA\u52E4\uFF08\u6708\u85AA\u52368\u5C0F\u6642\u5167\uFF09`,
+      hours: withinEight,
+      rateText: "\u53E6\u52A0\u7D661\u65E5\u5DE5\u8CC7",
+      multiplier: null,
+      amount: roundCents(hourlyWage * 8),
+      statuteRef,
+      lawMojUrl,
+      formulaText: `${label}\u51FA\u52E4 ${roundCents(withinEight)}hr\uFF1A\u6708\u85AA\u5DF2\u542B\u539F\u6709\u5DE5\u8CC7\uFF0C\u53E6\u52A0 NTD${hourlyWage} \xD7 8hr = NTD${roundCents(hourlyWage * 8)}\uFF08${statuteRef}\uFF09`
+    });
+    const beyondEight = Math.max(overtimeHours2 - 8, 0);
+    const h1 = Math.min(beyondEight, 2);
+    const h2 = Math.max(beyondEight - 2, 0);
+    if (h1 > 0) {
+      segments.push({
+        label: `${label}\u7B2C9\u81F310\u5C0F\u6642`,
+        hours: h1,
+        rateText: rateLabel(4 / 3),
+        multiplier: 4 / 3,
+        amount: roundCents(h1 * hourlyWage * (4 / 3)),
+        statuteRef: "\u52DE\u57FA\u6CD5 \xA724 I \u4E00\u6B3E",
+        lawMojUrl: LAW_MOJ3(24)
+      });
+    }
+    if (h2 > 0) {
+      segments.push({
+        label: `${label}\u7B2C11\u5C0F\u6642\u8D77`,
+        hours: h2,
+        rateText: rateLabel(5 / 3),
+        multiplier: 5 / 3,
+        amount: roundCents(h2 * hourlyWage * (5 / 3)),
+        statuteRef: "\u52DE\u57FA\u6CD5 \xA724 I \u4E8C\u6B3E",
+        lawMojUrl: LAW_MOJ3(24)
+      });
+    }
   }
   function monthlyToHourly(monthlySalary) {
     return monthlySalary / 30 / 8;
@@ -4904,7 +4979,7 @@ ${itemLines}
   }
 
   // ../../packages/core-labor/src/min-wage-compliance.js
-  var MEAL_ALLOWANCE_CAP = 2400;
+  var MEAL_ALLOWANCE_CAP = null;
   var PENALTY_MIN = 2e4;
   var PENALTY_MAX = 1e6;
   function roundCurrency2(n) {
@@ -4913,11 +4988,11 @@ ${itemLines}
   function checkMonthlyMinWage({
     baseSalary,
     mealAllowance = 0,
+    mealAllowanceIsNormalWage = null,
     fullAttendanceBonus = 0,
+    fullAttendanceBonusIsNormalWage = null,
     overtimePay = 0,
-    weeklyHours = 40,
-    minMonthly = LATEST_HOURLY_VERSION.monthly,
-    minHourly = LATEST_HOURLY_VERSION.hourly
+    minMonthly = LATEST_HOURLY_VERSION.monthly
   }) {
     if (!Number.isFinite(baseSalary) || baseSalary < 0) {
       throw new Error("checkMonthlyMinWage: baseSalary \u5FC5\u9808\u70BA \u2265 0 \u7684\u6578\u5B57");
@@ -4925,39 +5000,48 @@ ${itemLines}
     if (!Number.isFinite(mealAllowance) || mealAllowance < 0) {
       throw new Error("checkMonthlyMinWage: mealAllowance \u5FC5\u9808\u70BA \u2265 0 \u7684\u6578\u5B57");
     }
-    if (!Number.isFinite(weeklyHours) || weeklyHours <= 0) {
-      throw new Error("checkMonthlyMinWage: weeklyHours \u5FC5\u9808\u70BA > 0 \u7684\u6578\u5B57");
+    if (!Number.isFinite(fullAttendanceBonus) || fullAttendanceBonus < 0) {
+      throw new Error("checkMonthlyMinWage: fullAttendanceBonus \u5FC5\u9808\u70BA \u2265 0 \u7684\u6578\u5B57");
     }
-    const mealCountable = Math.min(mealAllowance, MEAL_ALLOWANCE_CAP);
-    const mealExcluded = Math.max(0, mealAllowance - MEAL_ALLOWANCE_CAP);
-    const countableWage = baseSalary + mealCountable;
-    const gap = minMonthly - countableWage;
-    const level = countableWage >= minMonthly ? "pass" : "fail";
-    const monthsFactor = 52 / 12;
-    const impliedHourly = baseSalary / monthsFactor / weeklyHours;
-    const impliedHourlyPasses = impliedHourly >= minHourly;
+    if (!Number.isFinite(overtimePay) || overtimePay < 0) {
+      throw new Error("checkMonthlyMinWage: overtimePay \u5FC5\u9808\u70BA \u2265 0 \u7684\u6578\u5B57");
+    }
+    const unknownItems = [];
+    if (mealAllowance > 0 && typeof mealAllowanceIsNormalWage !== "boolean") {
+      unknownItems.push("\u4F19\u98DF\u6D25\u8CBC");
+    }
+    if (fullAttendanceBonus > 0 && typeof fullAttendanceBonusIsNormalWage !== "boolean") {
+      unknownItems.push("\u5168\u52E4\u734E\u91D1");
+    }
+    const mealCountable = mealAllowanceIsNormalWage === true ? mealAllowance : 0;
+    const fullAttendanceCountable = fullAttendanceBonusIsNormalWage === true ? fullAttendanceBonus : 0;
+    const countableWage = baseSalary + mealCountable + fullAttendanceCountable;
+    const provisionalGap = minMonthly - countableWage;
+    const level = unknownItems.length > 0 ? "review" : countableWage >= minMonthly ? "pass" : "fail";
+    const gap = level === "review" ? null : provisionalGap;
     const trace = createTrace();
     addStep(trace, {
       label: "\u8A08\u85AA\u57FA\u790E",
-      formula: "baseSalary + min(mealAllowance, 2400)",
-      inputs: { baseSalary, mealAllowance, mealCountable, mealCap: MEAL_ALLOWANCE_CAP },
+      formula: "baseSalary + confirmedNormalTimeWageItems",
+      inputs: {
+        baseSalary,
+        mealAllowance,
+        mealAllowanceIsNormalWage,
+        fullAttendanceBonus,
+        fullAttendanceBonusIsNormalWage
+      },
       value: countableWage,
-      note: mealExcluded > 0 ? `\u4F19\u98DF\u6D25\u8CBC\u8D85\u51FA 2,400 \u7684 ${mealExcluded} \u5143\u4E0D\u8A08\u5165\u6BD4\u8F03\u57FA\u790E` : "\u5168\u52E4\u734E\u91D1\u3001\u52A0\u73ED\u8CBB\u5C6C\u975E\u7D93\u5E38\u6027 / \u6CD5\u5B9A\u52A0\u7D66\uFF0C\u4E0D\u8A08\u5165"
+      note: unknownItems.length > 0 ? `\u5C1A\u672A\u5206\u985E\uFF1A${unknownItems.join("\u3001")}\uFF1B\u4E0D\u5F97\u64DA\u6B64\u4F5C\u5408\u898F\u7D50\u8AD6` : "\u4F9D\u4F7F\u7528\u8005\u78BA\u8A8D\u7684\u6B63\u5E38\u5DE5\u4F5C\u6642\u9593\u5DE5\u8CC7\u9805\u76EE\u52A0\u7E3D\uFF1B\u52A0\u73ED\u8CBB\u53E6\u8A08"
     });
-    addStep(trace, {
-      label: "\u57FA\u672C\u5DE5\u8CC7\u6BD4\u5C0D",
-      formula: "countable \u2265 minMonthly ?",
-      inputs: { countableWage, minMonthly },
-      value: gap,
-      note: level === "pass" ? `\u591A ${Math.abs(gap).toLocaleString()} \u5143\uFF0C\u5408\u898F` : `\u5DEE ${gap.toLocaleString()} \u5143 / \u6708\uFF08\u5E74\u5DEE ${(gap * 12).toLocaleString()} \u5143\uFF09\uFF0C\u9055\u53CD\xA721 I`
-    });
-    addStep(trace, {
-      label: "\u96B1\u542B\u6642\u85AA cross-check",
-      formula: "baseSalary / (52/12) / weeklyHours",
-      inputs: { baseSalary, monthsFactor: Number(monthsFactor.toFixed(4)), weeklyHours, minHourly },
-      value: Number(impliedHourly.toFixed(2)),
-      note: impliedHourlyPasses ? "\u96B1\u542B\u6642\u85AA \u2265 \u6CD5\u5B9A\u6642\u85AA\uFF0C\u5408\u898F" : "\u96B1\u542B\u6642\u85AA < \u6CD5\u5B9A\u6642\u85AA\uFF0C\u96C7\u4E3B\u4E0D\u5F97\u85C9\u6642 / \u6708\u85AA\u63DB\u7B97\u898F\u907F\uFF08\u52DE\u52D5\u90E8\u51FD\u91CB\uFF09"
-    });
+    if (level !== "review") {
+      addStep(trace, {
+        label: "\u57FA\u672C\u5DE5\u8CC7\u6BD4\u5C0D",
+        formula: "countable \u2265 minMonthly ?",
+        inputs: { countableWage, minMonthly },
+        value: gap,
+        note: level === "pass" ? `\u9AD8\u65BC\u6216\u7B49\u65BC\u6708\u85AA\u57FA\u672C\u5DE5\u8CC7` : `\u5DEE ${gap.toLocaleString()} \u5143 / \u6708`
+      });
+    }
     addLaw(trace, {
       article: "\u52DE\u57FA\u6CD5\xA721 I",
       description: "\u5DE5\u8CC7\u7531\u52DE\u96C7\u96D9\u65B9\u8B70\u5B9A\u4E4B\uFF0C\u4F46\u4E0D\u5F97\u4F4E\u65BC\u57FA\u672C\u5DE5\u8CC7\u3002"
@@ -4970,7 +5054,7 @@ ${itemLines}
     }
     setSummary(
       trace,
-      level === "pass" ? `\u8A08\u85AA\u57FA\u790E ${countableWage.toLocaleString()} \u5143 \u2265 \u57FA\u672C\u5DE5\u8CC7\u6708\u85AA ${minMonthly.toLocaleString()} \u5143\uFF0C\u5408\u898F\u3002` : `\u8A08\u85AA\u57FA\u790E ${countableWage.toLocaleString()} \u5143 < \u57FA\u672C\u5DE5\u8CC7 ${minMonthly.toLocaleString()} \u5143\uFF0C\u6708\u5DEE ${gap.toLocaleString()} \u5143\uFF0C\u9055\u53CD\xA721 I\uFF08\xA779 I 1 \u7F70 2 \u842C \uFF5E 100 \u842C\u5143\uFF09\u3002`
+      level === "review" ? `\u4ECD\u6709\u672A\u5206\u985E\u7684\u85AA\u8CC7\u9805\u76EE\uFF08${unknownItems.join("\u3001")}\uFF09\uFF0C\u66AB\u4E0D\u4F5C\u5408\u898F\u7D50\u8AD6\u3002` : level === "pass" ? `\u5DF2\u78BA\u8A8D\u7684\u6B63\u5E38\u5DE5\u4F5C\u6642\u9593\u5DE5\u8CC7 ${countableWage.toLocaleString()} \u5143\uFF0C\u4E0D\u4F4E\u65BC\u6708\u85AA\u57FA\u672C\u5DE5\u8CC7 ${minMonthly.toLocaleString()} \u5143\u3002` : `\u5DF2\u78BA\u8A8D\u7684\u6B63\u5E38\u5DE5\u4F5C\u6642\u9593\u5DE5\u8CC7 ${countableWage.toLocaleString()} \u5143\uFF0C\u4F4E\u65BC\u6708\u85AA\u57FA\u672C\u5DE5\u8CC7 ${minMonthly.toLocaleString()} \u5143\uFF0C\u5DEE ${gap.toLocaleString()} \u5143\u3002`
     );
     return {
       payType: "monthly",
@@ -4978,15 +5062,16 @@ ${itemLines}
       countableBreakdown: {
         baseSalary,
         mealCountable,
-        mealExcluded,
+        mealExcluded: mealAllowanceIsNormalWage === false ? mealAllowance : 0,
+        fullAttendanceCountable,
+        fullAttendanceExcluded: fullAttendanceBonusIsNormalWage === false ? fullAttendanceBonus : 0,
         fullAttendanceBonus,
         overtimePay
       },
-      gap: roundCurrency2(gap),
+      gap: gap === null ? null : roundCurrency2(gap),
       level,
       minMonthly,
-      impliedHourly: Number(impliedHourly.toFixed(2)),
-      impliedHourlyPasses,
+      unknownItems,
       trace
     };
   }
@@ -5378,6 +5463,7 @@ ${itemLines}
     const perEntry = [];
     let totalHours = 0;
     let totalPay = 0;
+    let otBilling = 0;
     const illegalEntries = [];
     for (const e of entries) {
       if (e == null || typeof e !== "object") continue;
@@ -5389,6 +5475,7 @@ ${itemLines}
         shiftKind,
         overtimeHours: hours,
         hourlyWage,
+        monthlyPaid: true,
         // 例假日出勤合法化需§40 emergency；其他類型 emergency 旗標目前不影響倍率
         emergency: type === "mandatory" ? emergency : false
       });
@@ -5409,10 +5496,14 @@ ${itemLines}
       byType[type].count += 1;
       totalHours += hours;
       totalPay += result.totalAmount;
+      if (type === "weekday" || type === "restday") {
+        otBilling += hours;
+      } else {
+        otBilling += Math.max(hours - 8, 0);
+      }
       if (illegal) illegalEntries.push(entryRecord);
     }
     const limit = hasOvertimeAgreement ? MONTHLY_OT_LIMIT_WITH_AGREEMENT : MONTHLY_OT_LIMIT_NO_AGREEMENT;
-    const otBilling = byType.weekday.hours + byType.restday.hours;
     let level = "pass";
     let exceedsBy = 0;
     let note = "";
@@ -5425,7 +5516,7 @@ ${itemLines}
       note = `\u5408\u8A08 ${otBilling} \u5C0F\u6642\uFF0C\u843D\u5728\u52DE\u8CC7\u5354\u8B70\u5EF6\u9577 46-54 \u5340\u9593\uFF1B3 \u500B\u6708\u4ECD\u9700 \u2264 138\u3002`;
     } else {
       level = "pass";
-      note = `\u5E73\u65E5 + \u4F11\u606F\u65E5\u5408\u8A08 ${otBilling} \u5C0F\u6642\uFF0C\u672A\u903E\xA732 II \u4E0A\u9650 ${limit} \u5C0F\u6642\u3002`;
+      note = `\u8A08\u5165\xA732\u7684\u5EF6\u9577\u5DE5\u6642\u5408\u8A08 ${otBilling} \u5C0F\u6642\uFF0C\u672A\u903E\u9801\u9762\u63A1\u7528\u7684 ${limit} \u5C0F\u6642\u57FA\u6E96\u3002`;
     }
     const trace = createTrace();
     addStep(trace, {
@@ -5449,7 +5540,7 @@ ${itemLines}
     });
     addStep(trace, {
       label: "\xA732 II \u6708\u52A0\u73ED\u4E0A\u9650\u6AA2\u67E5",
-      formula: "weekdayH + restdayH \u2264 (hasAgreement ? 54 : 46) ?",
+      formula: "weekdayH + restdayH + holidayBeyond8H \u2264 (hasAgreement ? 54 : 46) ?",
       inputs: { otBilling, limit, hasAgreement: hasOvertimeAgreement },
       value: exceedsBy,
       note

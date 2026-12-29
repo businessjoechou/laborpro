@@ -145,7 +145,7 @@
   },
   "provider": {
     "@type": "Organization",
-    "name": "周全法律科技 ChouLegal",
+    "name": "台灣數位法治與AI教育推廣協會專案團隊（籌備中）",
     "url": "https://choulegal.com"
   }
 }
@@ -157,7 +157,7 @@
 
 <header>
   <a href="index.html" style="text-decoration:none;color:inherit">
-    <div class="parent-brand"><img class="cl-icon" src="choulegal-icon.svg" alt="周全法律科技">周全 <span>ChouLegal</span></div>
+    <div class="parent-brand"><img class="cl-icon" src="choulegal-icon.svg" alt="台灣數位法治與AI教育推廣協會專案團隊（籌備中）">周全 <span>台灣數位法治與AI教育推廣協會專案團隊（籌備中）</span></div>
     <div class="logo">Labor<span>Pro</span></div>
   </a>
   <div style="display:flex;align-items:center;gap:8px">
@@ -207,12 +207,17 @@
         <label id="labelEndDate">預計離職日期</label>
         <input type="date" id="endDate" aria-label="離職日期">
       </div>
+      <div class="field-group">
+        <label for="noticeDate">實際或預計通知日</label>
+        <input type="date" id="noticeDate" aria-label="通知日">
+        <p style="font-size:11px;color:var(--muted);margin-top:6px;">結果以此日為基準，不使用裝置今日日期。通知日翌日起算為第1日。</p>
+      </div>
     </div>
 
     <div class="wizard" id="salarySection" style="display:none;">
       <div class="wizard-section-title">薪資資料（計算預告薪資）</div>
       <div class="field-group">
-        <label>平均薪資（月薪）<span style="font-weight:400;color:var(--muted);font-size:12px;margin-left:6px;">離職前6個月平均</span></label>
+        <label for="avgWage">平均薪資（月薪）<span style="font-weight:400;color:var(--muted);font-size:12px;margin-left:6px;">離職前6個月平均</span></label>
         <input type="number" id="avgWage" placeholder="50000" min="0" inputmode="numeric">
       </div>
     </div>
@@ -226,7 +231,7 @@
   <div class="step" id="step2">
     <div class="step-header">
       <div class="step-label">Step 2 of 2 · 計算結果</div>
-      <h1 class="step-title" id="resultTitle">離職預告期試算結果</h1>
+      <h2 class="step-title" id="resultTitle">離職預告期試算結果</h2>
       <p class="step-sub" id="resultSub">以下為依勞基法§15準用§16計算之預告期間。</p>
     </div>
 
@@ -314,6 +319,10 @@
     </div>
   </div>
 
+
+  <nav class="complete-catalog-nav" aria-label="更多法律工具">
+    <a href="https://people.choulegal.com/tools.html">瀏覽六大平台完整工具目錄 <span aria-hidden="true">→</span></a>
+  </nav>
 </main>
 
 <!-- Nav bar -->
@@ -372,9 +381,12 @@
   function validate() {
     var start = document.getElementById('startDate').value;
     var end = document.getElementById('endDate').value;
+    var noticeDate = document.getElementById('noticeDate').value;
     if (!start) { alert('請填寫到職日期。'); return false; }
     if (!end) { alert('請填寫預計離職日期。'); return false; }
+    if (!noticeDate) { alert('請填寫實際或預計通知日。'); return false; }
     if (new Date(start) >= new Date(end)) { alert('離職日期須晚於到職日期。'); return false; }
+    if (new Date(noticeDate) < new Date(start)) { alert('通知日不得早於到職日。'); return false; }
     if (state.type === 'layoff') {
       var wage = parseFloat(document.getElementById('avgWage').value);
       if (!wage || wage <= 0) { alert('請輸入有效的平均薪資。'); return false; }
@@ -428,6 +440,7 @@
   function calculate() {
     var startDate = document.getElementById('startDate').value;
     var endDate = document.getElementById('endDate').value;
+    var noticeDate = document.getElementById('noticeDate').value;
     
     var info = window.LC_CORE.calcMonths(startDate, endDate);
     var isResign = state.type === 'resign';
@@ -456,10 +469,8 @@
     }
     document.getElementById('r_noticeTier').textContent = r.label;
 
-    // Earliest date: today + notice days + 1 (翌日起算)
-    var today = new Date();
-    today.setHours(0, 0, 0, 0);
-    var earliest = addDays(today.toISOString().split('T')[0], r.days + 1);
+    // 以使用者輸入的通知日為基準；翌日為第1日，日期差須達法定日數。
+    var earliest = addDays(noticeDate, r.days);
     var targetDate = new Date(endDate);
 
     if (r.days === 0) {
@@ -471,11 +482,11 @@
 
       if (targetDate >= earliest) {
         document.getElementById('r_dateSub').textContent =
-          '若今日提出' + (isResign ? '離職' : '資遣通知') + '，最早 ' +
+          '若於 ' + fmtDate(noticeDate) + ' 提出' + (isResign ? '離職' : '資遣通知') + '，最早 ' +
           earliest.getFullYear() + '/' + (earliest.getMonth() + 1) + '/' + earliest.getDate() +
           ' 生效（預告期 ' + r.days + ' 天，翌日起算）';
       } else {
-        var needNotifyBy = addDays(endDate, -(r.days + 1));
+        var needNotifyBy = addDays(endDate, -r.days);
         document.getElementById('r_dateSub').textContent =
           '若要在 ' + fmtDate(endDate) + ' 離職，須最晚於 ' +
           needNotifyBy.getFullYear() + '/' + (needNotifyBy.getMonth() + 1) + '/' + needNotifyBy.getDate() +
