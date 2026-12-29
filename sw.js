@@ -5,7 +5,7 @@
  * ⚠️ 每次 deploy 前必須 bump CACHE_NAME 尾綴（YYYYMMDDHHmm），
  *    否則 client 會繼續用舊版快取；未來 P2 改成 build-time 自動注入
  */
-const CACHE_NAME = 'laborpro-v202604161800';
+const CACHE_NAME = 'laborpro-v202612292015';
 const STATIC_ASSETS = [
   '/css/common.css',
   '/js/calc-utils.js',
